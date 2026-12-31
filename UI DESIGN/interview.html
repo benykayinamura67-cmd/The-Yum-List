@@ -1,0 +1,752 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet the people shaping food, hospitality, travel and wellness. Discover inspiring conversations and exclusive interviews from The Yum List.">
+  <title>Interviews | The Yum List</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #F7F5EF;
+      color: #293C32;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .green { color: #293C32; }
+    .gold { color: #B69A68; }
+
+    .hero {
+      background:
+        linear-gradient(90deg, rgba(24,39,31,.91), rgba(24,39,31,.52)),
+        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=85');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .interview-track {
+      display: flex;
+      gap: 22px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      cursor: grab;
+      padding: 8px 2px 25px;
+    }
+
+    .interview-track::-webkit-scrollbar { display: none; }
+    .interview-track.dragging {
+      cursor: grabbing;
+      scroll-behavior: auto;
+    }
+
+    .person-card {
+      flex: 0 0 285px;
+      background: white;
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    .person-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 18px 38px rgba(41,60,50,.12);
+    }
+
+    .person-card img {
+      width: 100%;
+      height: 315px;
+      object-fit: cover;
+    }
+
+    .portrait-placeholder {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portrait-placeholder::after {
+      content: "REPLACE WITH YOUR PHOTO";
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(255,255,255,.92);
+      color: #293C32;
+      padding: 6px 10px;
+      font-size: 9px;
+      letter-spacing: 1.4px;
+      font-weight: 700;
+    }
+
+    .gold-line {
+      width: 55px;
+      height: 2px;
+      background: #B69A68;
+    }
+
+    .feature-image {
+      min-height: 410px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .soft-shadow {
+      box-shadow: 0 15px 45px rgba(41,60,50,.08);
+    }
+
+    .article-link {
+      border-bottom: 1px solid #B69A68;
+      padding-bottom: 4px;
+      transition: .25s;
+    }
+
+    .article-link:hover {
+      color: #B69A68;
+    }
+
+    .nav-link:hover { color: #B69A68; }
+
+    @media (max-width: 640px) {
+      .person-card { flex-basis: 245px; }
+      .person-card img { height: 275px; }
+      .hero { background-position: 60% center; }
+      .feature-image { min-height: 290px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="bg-[#293C32] text-white">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+      <a href="index.html" class="text-2xl md:text-3xl tracking-wide serif">
+        THE YUM LIST
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-xs tracking-widest uppercase">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="chefs.html" class="nav-link">Chefs</a>
+        <a href="spa-wellness.html" class="nav-link">Wellness</a>
+        <a href="interviews.html" class="nav-link text-[#D0B77F]">Interviews</a>
+        <a href="advertise-with-us.html" class="nav-link">Advertise</a>
+      </nav>
+
+      <a href="mailto:hello@theyumlist.com"
+         class="hidden md:inline-block border border-[#B69A68] px-5 py-3 text-xs tracking-widest uppercase hover:bg-[#B69A68] transition">
+        Get in touch
+      </a>
+
+      <button id="menuButton" class="md:hidden text-2xl" aria-label="Open navigation">
+        ☰
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden px-6 pb-6 space-y-4 text-sm">
+      <a class="block" href="index.html">Home</a>
+      <a class="block" href="chefs.html">Chefs</a>
+      <a class="block" href="spa-wellness.html">Wellness</a>
+      <a class="block text-[#D0B77F]" href="interviews.html">Interviews</a>
+      <a class="block" href="advertise-with-us.html">Advertise with us</a>
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero min-h-[540px] md:min-h-[610px] flex items-center">
+    <div class="max-w-7xl mx-auto px-6 py-24 w-full">
+      <div class="max-w-3xl text-white">
+        <p class="uppercase tracking-[.35em] text-xs text-[#D0B77F] mb-7">
+          Conversations • People • Inspiration
+        </p>
+
+        <h1 class="text-5xl md:text-7xl leading-tight mb-8">
+          The Stories Behind<br>
+          <span class="italic text-[#D0B77F]">The Experience.</span>
+        </h1>
+
+        <div class="gold-line mb-8"></div>
+
+        <p class="text-base md:text-lg leading-8 text-white/85 max-w-xl">
+          Meet the visionaries, chefs, entrepreneurs, hospitality leaders
+          and remarkable personalities shaping the way we eat, travel,
+          discover and experience the world.
+        </p>
+
+        <a href="#meet-our-guests"
+           class="inline-block mt-10 bg-[#B69A68] text-white px-8 py-4 uppercase text-xs tracking-widest hover:bg-white hover:text-[#293C32] transition">
+          Discover the interviews
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- INTRODUCTION -->
+  <section class="py-20 md:py-28 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="uppercase tracking-[.3em] text-xs gold mb-5">
+        Beyond the menu
+      </p>
+
+      <h2 class="text-4xl md:text-5xl leading-tight mb-7">
+        Every remarkable experience<br class="hidden md:block">
+        begins with a remarkable person.
+      </h2>
+
+      <div class="gold-line mx-auto mb-8"></div>
+
+      <p class="text-[#6C756D] leading-8 text-sm md:text-base">
+        At The Yum List, we believe the most interesting stories often
+        happen behind the scenes. From the chefs creating memorable dishes
+        to the founders introducing new flavours, and the people transforming
+        hospitality and travel, our interviews celebrate the personalities
+        and ideas worth discovering.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- HORIZONTAL INTERVIEW SLIDER -->
+  <section id="meet-our-guests" class="py-20 bg-[#EEECE4]">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="uppercase tracking-[.3em] text-xs gold mb-4">
+            The people we meet
+          </p>
+          <h2 class="text-4xl md:text-5xl">Meet Our Guests</h2>
+          <p class="text-sm text-[#788078] mt-4">
+            Ten inspiring personalities. Ten different stories.
+          </p>
+        </div>
+
+        <div class="flex gap-3">
+          <button id="slideLeft"
+            class="w-12 h-12 border border-[#293C32] rounded-full hover:bg-[#293C32] hover:text-white transition text-xl"
+            aria-label="Scroll interviews left">
+            ←
+          </button>
+
+          <button id="slideRight"
+            class="w-12 h-12 border border-[#293C32] rounded-full hover:bg-[#293C32] hover:text-white transition text-xl"
+            aria-label="Scroll interviews right">
+            →
+          </button>
+        </div>
+      </div>
+
+      <div id="interviewTrack" class="interview-track">
+
+        <!-- 1 DANIELLE -->
+        <article class="person-card">
+          <div class="portrait-placeholder">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=700&q=85"
+                 alt="Portrait placeholder for Danielle Heinecke">
+          </div>
+          <div class="p-6">
+            <p class="text-[10px] uppercase tracking-widest gold mb-3">Diplomacy • Travel • Food</p>
+            <h3 class="text-2xl mb-2">Danielle Heinecke</h3>
+            <p class="text-xs text-[#788078] mb-4">Former Australian High Commissioner to Malaysia</p>
+            <p class="text-sm text-[#6C756D] leading-6 mb-6">
+              A farewell conversation about Malaysian food, memorable
+              destinations and the connections between Australia and Malaysia.
+            </p>
+            <a href="#danielle" class="article-link text-xs uppercase tracking-widest">Explore interview →</a>
+          </div>
+        </article>
+
+        <!-- 2 TARA -->
+        <article class="person-card">
+          <div class="portrait-placeholder">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85"
+                 alt="Portrait placeholder for Tara Croker">
+          </div>
+          <div class="p-6">
+            <p class="text-[10px] uppercase tracking-widest gold mb-3">Entrepreneurship • Beverages</p>
+            <h3 class="text-2xl mb-2">Tara Croker</h3>
+            <p class="text-xs text-[#788078] mb-4">Founder, Yaala Sparkling</p>
+            <p class="text-sm text-[#6C756D] leading-6 mb-6">
+              From global marketing to native Australian botanicals,
+              discover the story behind an Indigenous-owned beverage brand.
+            </p>
+            <a href="#tara" class="article-link text-xs uppercase tracking-widest">Explore interview →</a>
+          </div>
+        </article>
+
+        <!-- 3 LIM -->
+        <article class="person-card">
+          <div class="portrait-placeholder">
+            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=700&q=85"
+                 alt="Portrait placeholder for Chef Lim Kim Hwa">
+          </div>
+          <div class="p-6">
+            <p class="text-[10px] uppercase tracking-widest gold mb-3">Culinary Arts • Pizza</p>
+            <h3 class="text-2xl mb-2">Lim Kim Hwa</h3>
+            <p class="text-xs text-[#788078] mb-4">Head Chef, Proof Pizza + Wine</p>
+            <p class="text-sm text-[#6C756D] leading-6 mb-6">
+              A chef's journey through Singapore kitchens, sourdough
+              craftsmanship and contemporary Italian pizza in Malaysia.
+            </p>
+            <a href="#lim" class="article-link text-xs uppercase tracking-widest">Explore interview →</a>
+          </div>
+        </article>
+
+        <!-- 4 FRANCISCO -->
+        <article class="person-card">
+          <div class="portrait-placeholder">
+            <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?auto=format&fit=crop&w=700&q=85"
+                 alt="Portrait placeholder for Chef Francisco Bernabé García">
+          </div>
+          <div class="p-6">
+            <p class="text-[10px] uppercase tracking-widest gold mb-3">Chefs • Live Fire</p>
+            <h3 class="text-2xl mb-2">Francisco Bernabé García</h3>
+            <p class="text-xs text-[#788078] mb-4">Head Chef, Brasa KL</p>
+            <p class="text-sm text-[#6C756D] leading-6 mb-6">
+              Argentine asado, family traditions and the art of live-fire
+              cooking in Kuala Lumpur.
+            </p>
+            <a href="https://www.theyumlist.net/2026/11/chef-francisco-bernabe-garcia-argentine-asado-at-brasa-kl.html"
+               target="_blank" rel="noopener" class="article-link text-xs uppercase tracking-widest">Read interview →</a>
+          </div>
+        </article>
+
+        <!-- 5 GINO -->
+        <article class="person-card">
+          <div class="portrait-placeholder">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=85"
+                 alt="Portrait placeholder for Gino Lee">
+          </div>
+          <div class="p-6">
+            <p class="text-[10px] uppercase tracking-widest gold mb-3">Business • Hospitality</p>
+            <h3 class="text-2xl mb-2">Gino Lee</h3>
+            <p class="text-xs text-[#788078] mb-4">Managing Director, Hanareya Group</p>
+            <p class="text-sm text-[#6C756D] leading-6 mb-6">
+              The business journey behind a Japanese dining group,
+              from early restaurant experiences to ambitious expansion.
+            </p>
+            <a href="https://www.theyumlist.net/2026/11/gino-lee-hanaraya-group.html"
+               target="_blank" rel="noopener" class="article-link text-xs uppercase tracking-widest">Read interview →</a>
+          </div>
+        </article>
+
+        <!-- 6 JOANNA -->
+        <article class="person-card">
+          <div class="portrait-placeholder">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=700&q=85"
+                 alt="Portrait placeholder for Joanna Johnson">
+          </div>
+          <div class="p-6">
+            <p class="text-[10px] uppercase tracking-widest gold mb-3">Restaurants • Travel</p>
+            <h3 class="text-2xl mb-2">Joanna Johnson</h3>
+            <p class="text-xs text-[#788078] mb-4">Co-owner, Inara Restaurant</p>
+            <p class="text-sm text-[#6C756D] leading-6 mb-6">
+              Building a distinctive restaurant and bringing Middle Eastern
+              flavours to Busselton, Western Australia.
+            </p>
+            <a href="https://www.theyumlist.net/2026/11/busselton-restaurant-owners-inside-inara-with-joanna-johnson.html"
+               target="_blank" rel="noopener" class="article-link text-xs uppercase tracking-widest">Read interview →</a>
+          </div>
+        </article>
+
+        <!-- 7 CATIE -->
+        <article class="person-card">
+          <div class="portrait-placeholder">
+            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=700&q=85"
+                 alt="Portrait placeholder for Catie Fry">
+          </div>
+          <div class="p-6">
+            <p class="text-[10px] uppercase tracking-widest gold mb-3">Drinks • Innovation</p>
+            <h3 class="text-2xl mb-2">Catie Fry</h3>
+            <p class="text-xs text-[#788078] mb-4">Founder, Clovendoe</p>
+            <p class="text-sm text-[#6C756D] leading-6 mb-6">
+              Botanical creativity, female-led distilling and the evolving
+              world of sober-curious drinks.
+            </p>
+            <a href="https://www.theyumlist.net/2026/10/catie-fry-on-clovendoe-and-the-art-of-sober-curious-distilling.html"
+               target="_blank" rel="noopener" class="article-link text-xs uppercase tracking-widest">Read interview →</a>
+          </div>
+        </article>
+
+        <!-- 8 HASAN -->
+        <article class="person-card">
+          <div class="portrait-placeholder">
+            <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=700&q=85"
+                 alt="Portrait placeholder for Chef Hasan">
+          </div>
+          <div class="p-6">
+            <p class="text-[10px] uppercase tracking-widest gold mb-3">Culinary Arts • Italian Food</p>
+            <h3 class="text-2xl mb-2">Chef Hasan</h3>
+            <p class="text-xs text-[#788078] mb-4">Vincenzo's KL</p>
+            <p class="text-sm text-[#6C756D] leading-6 mb-6">
+              A self-taught pizzaiolo, long-fermented dough and the pursuit
+              of a proper Neapolitan crust.
+            </p>
+            <a href="https://www.theyumlist.net/2026/10/vincenzos-kl-chef-hasan-on-perfecting-the-neapolitan-crust.html"
+               target="_blank" rel="noopener" class="article-link text-xs uppercase tracking-widest">Read interview →</a>
+          </div>
+        </article>
+
+        <!-- 9 WYE -->
+        <article class="person-card">
+          <div class="portrait-placeholder">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=85"
+                 alt="Portrait placeholder for Wye King Tan">
+          </div>
+          <div class="p-6">
+            <p class="text-[10px] uppercase tracking-widest gold mb-3">Food Business • Grilling</p>
+            <h3 class="text-2xl mb-2">Wye King Tan</h3>
+            <p class="text-xs text-[#788078] mb-4">Co-founder, The Sinful Grillers</p>
+            <p class="text-sm text-[#6C756D] leading-6 mb-6">
+              From backyard barbecue gatherings to importing premium
+              meats and building a food business.
+            </p>
+            <a href="https://www.theyumlist.net/2026/10/wye-king-tan-co-founder-the-sinful-grillers.html"
+               target="_blank" rel="noopener" class="article-link text-xs uppercase tracking-widest">Read interview →</a>
+          </div>
+        </article>
+
+        <!-- 10 SWEE MEI -->
+        <article class="person-card">
+          <div class="portrait-placeholder">
+            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=700&q=85"
+                 alt="Portrait placeholder for Swee Mei Tew">
+          </div>
+          <div class="p-6">
+            <p class="text-[10px] uppercase tracking-widest gold mb-3">Wellness • Spa</p>
+            <h3 class="text-2xl mb-2">Swee Mei Tew</h3>
+            <p class="text-xs text-[#788078] mb-4">Spa Director, Sofitel Kuala Lumpur</p>
+            <p class="text-sm text-[#6C756D] leading-6 mb-6">
+              Exploring the relationship between fitness, Traditional
+              Chinese Medicine and a career in luxury wellness.
+            </p>
+            <a href="https://www.theyumlist.net/2026/10/swee-mei-tew-sofitel-spa-director-kuala-lumpur.html"
+               target="_blank" rel="noopener" class="article-link text-xs uppercase tracking-widest">Read interview →</a>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="text-center text-[10px] tracking-widest uppercase text-[#899187] mt-4">
+        Drag or swipe to discover more conversations
+      </p>
+    </div>
+  </section>
+
+
+  <!-- FEATURED INTERVIEW: DANIELLE -->
+  <section id="danielle" class="py-20 md:py-28 px-6">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+
+      <div class="feature-image soft-shadow"
+        style="background-image:url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1100&q=85')">
+      </div>
+
+      <div>
+        <p class="uppercase tracking-[.25em] text-xs gold mb-5">Featured conversation · Diplomacy & travel</p>
+
+        <h2 class="text-4xl md:text-5xl leading-tight mb-5">
+          Danielle Heinecke:<br>
+          <span class="italic">A Malaysian Farewell</span>
+        </h2>
+
+        <div class="gold-line mb-7"></div>
+
+        <p class="text-sm leading-8 text-[#6C756D] mb-5">
+          After serving as Australia's High Commissioner to Malaysia,
+          Danielle Heinecke reflects on the food, landscapes and
+          friendships that made her time in the country memorable.
+        </p>
+
+        <p class="text-sm leading-8 text-[#6C756D] mb-7">
+          From beef rendang and Ipoh street food to the Perhentian Islands
+          and Sabah's Kinabatangan River, discover the Malaysian experiences
+          she hopes more Australians will explore.
+        </p>
+
+        <p class="text-xs text-[#899187] mb-8">Published December 27, 2026</p>
+
+        <a href="https://www.theyumlist.net/category/interview"
+           target="_blank" rel="noopener"
+           class="inline-block bg-[#293C32] text-white px-8 py-4 text-xs uppercase tracking-widest hover:bg-[#B69A68] transition">
+          Discover the interview
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FEATURED INTERVIEW: TARA -->
+  <section id="tara" class="py-20 md:py-28 px-6 bg-[#293C32] text-white">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+
+      <div class="order-2 md:order-1">
+        <p class="uppercase tracking-[.25em] text-xs text-[#D0B77F] mb-5">
+          Featured conversation · Entrepreneurship
+        </p>
+
+        <h2 class="text-4xl md:text-5xl leading-tight mb-5">
+          Tara Croker &<br>
+          <span class="italic text-[#D0B77F]">Native Botanicals</span>
+        </h2>
+
+        <div class="gold-line mb-7"></div>
+
+        <p class="text-sm leading-8 text-white/75 mb-5">
+          Meet the Wiradjuri founder behind Yaala Sparkling, an
+          Indigenous-owned beverage brand celebrating the flavours
+          of Australia's native botanicals.
+        </p>
+
+        <p class="text-sm leading-8 text-white/75 mb-7">
+          From her previous career at Google and News Corp to building
+          a beverage business, Tara shares lessons in resilience,
+          entrepreneurship, culture and the importance of knowing
+          where our food comes from.
+        </p>
+
+        <p class="text-xs text-white/50 mb-8">Published December 6, 2026</p>
+
+        <a href="https://www.theyumlist.net/category/interview"
+           target="_blank" rel="noopener"
+           class="inline-block border border-[#B69A68] text-white px-8 py-4 text-xs uppercase tracking-widest hover:bg-[#B69A68] transition">
+          Discover the interview
+        </a>
+      </div>
+
+      <div class="feature-image order-1 md:order-2"
+        style="background-image:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=85')">
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FEATURED INTERVIEW: LIM -->
+  <section id="lim" class="py-20 md:py-28 px-6">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+
+      <div class="feature-image"
+        style="background-image:url('https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1100&q=85')">
+      </div>
+
+      <div>
+        <p class="uppercase tracking-[.25em] text-xs gold mb-5">
+          Featured conversation · Culinary craftsmanship
+        </p>
+
+        <h2 class="text-4xl md:text-5xl leading-tight mb-5">
+          Chef Lim Kim Hwa:<br>
+          <span class="italic">The Art of Pizza</span>
+        </h2>
+
+        <div class="gold-line mb-7"></div>
+
+        <p class="text-sm leading-8 text-[#6C756D] mb-5">
+          After 12 years working in Singapore kitchens, Chef Lim Kim Hwa
+          returned to Malaysia to take on a new challenge at Proof Pizza + Wine.
+        </p>
+
+        <p class="text-sm leading-8 text-[#6C756D] mb-7">
+          Discover his approach to sourdough fermentation, wood-fired
+          cooking, kitchen leadership and introducing Malaysian ingredients
+          to contemporary Italian pizza.
+        </p>
+
+        <a href="https://www.theyumlist.net/category/interview"
+           target="_blank" rel="noopener"
+           class="inline-block bg-[#293C32] text-white px-8 py-4 text-xs uppercase tracking-widest hover:bg-[#B69A68] transition">
+          Discover the interview
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- INTERVIEW CATEGORIES -->
+  <section class="py-20 bg-[#EEECE4] px-6">
+    <div class="max-w-7xl mx-auto text-center">
+      <p class="uppercase tracking-[.3em] text-xs gold mb-5">
+        A world of perspectives
+      </p>
+
+      <h2 class="text-4xl md:text-5xl mb-6">
+        Stories Across Our World
+      </h2>
+
+      <p class="text-sm text-[#788078] max-w-2xl mx-auto leading-7 mb-14">
+        Our conversations cross industries and borders, bringing together
+        the people, ideas and experiences that make the world more interesting.
+      </p>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 text-left">
+
+        <a href="chefs.html" class="bg-white p-7 md:p-9 hover:-translate-y-1 transition soft-shadow">
+          <span class="text-3xl">✦</span>
+          <h3 class="text-xl mt-5 mb-3">Chefs & Food</h3>
+          <p class="text-xs text-[#788078] leading-6">Culinary talent, techniques and food culture.</p>
+        </a>
+
+        <a href="advertise-with-us.html" class="bg-white p-7 md:p-9 hover:-translate-y-1 transition soft-shadow">
+          <span class="text-3xl">✧</span>
+          <h3 class="text-xl mt-5 mb-3">Founders</h3>
+          <p class="text-xs text-[#788078] leading-6">Entrepreneurs, innovators and inspiring brands.</p>
+        </a>
+
+        <a href="spa-wellness.html" class="bg-white p-7 md:p-9 hover:-translate-y-1 transition soft-shadow">
+          <span class="text-3xl">❋</span>
+          <h3 class="text-xl mt-5 mb-3">Wellness</h3>
+          <p class="text-xs text-[#788078] leading-6">Wellness leaders, therapists and experiences.</p>
+        </a>
+
+        <a href="index.html" class="bg-white p-7 md:p-9 hover:-translate-y-1 transition soft-shadow">
+          <span class="text-3xl">⌖</span>
+          <h3 class="text-xl mt-5 mb-3">Travel & Culture</h3>
+          <p class="text-xs text-[#788078] leading-6">Destinations, people and cultural discoveries.</p>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- INVITATION -->
+  <section class="py-24 px-6 bg-[#293C32] text-white text-center">
+    <div class="max-w-3xl mx-auto">
+      <p class="uppercase tracking-[.3em] text-xs text-[#D0B77F] mb-6">
+        Have a story worth sharing?
+      </p>
+
+      <h2 class="text-4xl md:text-6xl leading-tight mb-8">
+        Your Story Deserves<br>
+        <span class="italic text-[#D0B77F]">To Be Told.</span>
+      </h2>
+
+      <div class="gold-line mx-auto mb-8"></div>
+
+      <p class="text-sm md:text-base leading-8 text-white/75 mb-10">
+        Are you a chef, restaurant owner, entrepreneur, hotelier,
+        wellness professional, creative personality or industry leader?
+        We would love to hear about the experiences, ideas and achievements
+        that have shaped your journey.
+      </p>
+
+      <a href="mailto:hello@theyumlist.com?subject=Interview%20Enquiry"
+         class="inline-block bg-[#B69A68] text-white px-9 py-4 uppercase tracking-widest text-xs hover:bg-white hover:text-[#293C32] transition">
+        Share your story with us
+      </a>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="bg-[#1F3027] text-white px-6 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="grid md:grid-cols-3 gap-12 pb-12 border-b border-white/10">
+
+        <div>
+          <h2 class="text-3xl serif tracking-wide mb-5">THE YUM LIST</h2>
+          <p class="text-xs leading-7 text-white/60 max-w-xs">
+            A boutique gourmet travel and lifestyle publication
+            celebrating exceptional food, people, places and experiences.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="uppercase tracking-widest text-xs text-[#D0B77F] mb-6">Explore</h3>
+          <div class="space-y-4 text-xs text-white/70">
+            <a href="index.html" class="block hover:text-white">Home</a>
+            <a href="chefs.html" class="block hover:text-white">Chefs</a>
+            <a href="spa-wellness.html" class="block hover:text-white">Spa & Wellness</a>
+            <a href="interviews.html" class="block hover:text-white">Interviews</a>
+            <a href="advertise-with-us.html" class="block hover:text-white">Advertise with us</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="uppercase tracking-widest text-xs text-[#D0B77F] mb-6">Connect</h3>
+          <div class="space-y-4 text-xs text-white/70">
+            <a href="mailto:hello@theyumlist.com" class="block hover:text-white">Email The Yum List</a>
+            <a href="https://www.facebook.com/TheYumList/" target="_blank" rel="noopener" class="block hover:text-white">Facebook</a>
+            <a href="https://www.instagram.com/theyumlist/" target="_blank" rel="noopener" class="block hover:text-white">Instagram</a>
+            <a href="https://www.theyumlist.net/category/interview" target="_blank" rel="noopener" class="block hover:text-white">More interviews</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="flex flex-col md:flex-row justify-between gap-4 pt-7 text-[10px] tracking-wider text-white/40">
+        <p>© 2026 The Yum List. All rights reserved.</p>
+        <p>Food · Travel · People · Experiences</p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- SLIDER AND MOBILE MENU -->
+  <script>
+    const track = document.getElementById('interviewTrack');
+    const leftButton = document.getElementById('slideLeft');
+    const rightButton = document.getElementById('slideRight');
+
+    leftButton.addEventListener('click', () => {
+      track.scrollBy({ left: -310, behavior: 'smooth' });
+    });
+
+    rightButton.addEventListener('click', () => {
+      track.scrollBy({ left: 310, behavior: 'smooth' });
+    });
+
+    // Mouse drag support
+    let isDown = false;
+    let startX = 0;
+    let scrollStart = 0;
+
+    track.addEventListener('mousedown', (event) => {
+      isDown = true;
+      startX = event.pageX;
+      scrollStart = track.scrollLeft;
+      track.classList.add('dragging');
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDown = false;
+      track.classList.remove('dragging');
+    });
+
+    track.addEventListener('mouseleave', () => {
+      isDown = false;
+      track.classList.remove('dragging');
+    });
+
+    track.addEventListener('mousemove', (event) => {
+      if (!isDown) return;
+      event.preventDefault();
+      track.scrollLeft = scrollStart - (event.pageX - startX);
+    });
+
+    // Mobile navigation
+    const menuButton = document.getElementById('menuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuButton.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+
+</body>
+</html>

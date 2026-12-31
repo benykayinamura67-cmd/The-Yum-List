@@ -1,0 +1,779 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opinions & Perspectives | The Yum List</title>
+  <meta name="description" content="Thoughtful opinions, conversations and perspectives on food, wine, coffee and hospitality from The Yum List.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#293C32',
+            sage: '#899581',
+            cream: '#F7F5EF',
+            sand: '#EAE5D9',
+            gold: '#B69A68'
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            sans: ['DM Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #F7F5EF;
+      color: #293C32;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .editorial-title {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .opinion-track {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+    }
+
+    .opinion-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .opinion-track.dragging {
+      cursor: grabbing;
+      scroll-behavior: auto;
+      user-select: none;
+    }
+
+    .opinion-card {
+      scroll-snap-align: start;
+    }
+
+    .image-wrap img {
+      transition: transform .7s ease;
+    }
+
+    .opinion-card:hover .image-wrap img {
+      transform: scale(1.045);
+    }
+
+    .arrow-button {
+      transition: all .25s ease;
+    }
+
+    .arrow-button:hover {
+      background: #B69A68;
+      color: white;
+      border-color: #B69A68;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="bg-cream border-b border-forest/10">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="h-20 flex items-center justify-between">
+
+        <a href="index.html" class="editorial-title text-2xl md:text-3xl font-semibold tracking-tight">
+          The Yum List<span class="text-gold">.</span>
+        </a>
+
+<a href="interview.html" class="mobile-nav-link">Interview</a>
+<a href="spa-wellness.html" class="mobile-nav-link">Spa & Wellness</a>
+<a href="Advertise%20With%20Us.html" class="mobile-nav-link">Advertise With Us</a>
+<a href="Opinion.html" class="mobile-nav-link">Opinion</a>
+<a href="GET VIP PERKS.html" class="vip-button mobile-vip">
+  ✦ YumList in Touch ↗
+</a>
+
+        <button id="menuButton" class="lg:hidden text-2xl" aria-label="Open menu">
+          ☰
+        </button>
+      </div>
+
+      <nav id="mobileMenu" class="hidden lg:hidden pb-6 flex-col gap-4 text-sm">
+        <a href="index.html">Home</a>
+        <a href="chefs.html">Chefs</a>
+        <a href="spa-wellness.html">Spa & Wellness</a>
+        <a href="interviews.html">Interviews</a>
+        <a href="opinions.html" class="text-gold font-semibold">Opinions</a>
+        <a href="advertise.html">Advertise With Us</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 md:py-28">
+
+      <div class="max-w-3xl">
+        <p class="text-gold uppercase tracking-[0.3em] text-[10px] md:text-xs mb-7">
+          Ideas · Perspectives · The bigger picture
+        </p>
+
+        <h1 class="editorial-title text-5xl md:text-7xl leading-[1.08] font-medium mb-8">
+          Opinions worth<br>
+          <span class="italic text-sage">thinking about.</span>
+        </h1>
+
+        <p class="text-forest/70 leading-8 text-base md:text-lg max-w-2xl">
+          From the psychology of a restaurant menu to the science of flavour,
+          the changing world of hospitality and the pleasure of a good glass
+          of wine. Thoughtful perspectives on the things that shape how we
+          eat, drink, travel and experience the world.
+        </p>
+
+        <div class="flex items-center gap-4 mt-10">
+          <span class="w-12 h-px bg-gold"></span>
+          <span class="text-[10px] uppercase tracking-[0.25em]">The Yum List Editorial</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="absolute right-[-70px] bottom-[-120px] w-72 h-72 rounded-full border border-gold/20 pointer-events-none"></div>
+    <div class="absolute right-[-25px] bottom-[-75px] w-52 h-52 rounded-full border border-gold/20 pointer-events-none"></div>
+  </section>
+
+
+  <!-- INTRO STRIP -->
+  <section class="bg-forest text-cream">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <p class="editorial-title text-xl md:text-2xl italic">
+        Good questions deserve more than easy answers.
+      </p>
+      <p class="text-[10px] uppercase tracking-[0.22em] text-cream/60">
+        Food · Wine · Coffee · Travel · Hospitality
+      </p>
+    </div>
+  </section>
+
+
+  <!-- OPINION SLIDER -->
+  <section class="py-20 md:py-28 overflow-hidden" id="opinions">
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
+
+        <div>
+          <p class="text-gold uppercase tracking-[0.25em] text-[10px] mb-4">
+            The opinion collection
+          </p>
+
+          <h2 class="editorial-title text-4xl md:text-5xl">
+            Perspectives & <span class="italic text-sage">ideas</span>
+          </h2>
+
+          <p class="text-forest/60 text-sm mt-4 max-w-xl leading-7">
+            Explore our latest thinking, observations and conversations
+            from across the food and hospitality landscape.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="slideLeft"
+            class="arrow-button w-12 h-12 rounded-full border border-forest/25 flex items-center justify-center text-xl"
+            aria-label="Scroll left">
+            ←
+          </button>
+
+          <button id="slideRight"
+            class="arrow-button w-12 h-12 rounded-full border border-forest/25 flex items-center justify-center text-xl"
+            aria-label="Scroll right">
+            →
+          </button>
+        </div>
+
+      </div>
+
+
+      <!-- HORIZONTAL CAROUSEL -->
+      <div id="opinionTrack"
+        class="opinion-track flex gap-6 overflow-x-auto snap-x snap-mandatory pb-8">
+
+        <!-- 01 -->
+        <article class="opinion-card flex-none w-[285px] sm:w-[330px]">
+          <a href="ADD-ARTICLE-URL-01" class="block group">
+            <div class="image-wrap aspect-[4/5] overflow-hidden bg-sand mb-6">
+              <!-- Replace with your real wine photograph -->
+              <img
+                src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=850&q=85"
+                alt="Wine glasses and bottles"
+                class="w-full h-full object-cover"
+                loading="lazy">
+            </div>
+
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-[10px] uppercase tracking-[0.2em] text-gold">01 · Wine</span>
+              <span class="text-[10px] text-forest/50">16 December 2026</span>
+            </div>
+
+            <h3 class="editorial-title text-2xl leading-tight mb-3 group-hover:text-gold transition">
+              Wines Sommeliers Drink When Nobody Is Watching
+            </h3>
+
+            <p class="text-xs uppercase tracking-wider text-forest/50 mb-4">
+              David Stephan · VinoCraft Asia
+            </p>
+
+            <p class="text-sm leading-7 text-forest/70">
+              What do wine professionals choose for themselves? David Stephan
+              shares the wines sommeliers love drinking, and how easy they
+              are to find in Malaysia.
+            </p>
+
+            <span class="inline-block mt-6 text-[10px] uppercase tracking-[0.2em] border-b border-gold pb-2">
+              Read more →
+            </span>
+          </a>
+        </article>
+
+
+        <!-- 02 -->
+        <article class="opinion-card flex-none w-[285px] sm:w-[330px]">
+          <a href="ADD-ARTICLE-URL-02" class="block group">
+            <div class="image-wrap aspect-[4/5] overflow-hidden bg-sand mb-6">
+              <!-- Replace with your real wine photograph -->
+              <img
+                src="https://images.unsplash.com/photo-1516594798947-e65505dbb29d?auto=format&fit=crop&w=850&q=85"
+                alt="A glass of red wine"
+                class="w-full h-full object-cover"
+                loading="lazy">
+            </div>
+
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-[10px] uppercase tracking-[0.2em] text-gold">02 · Wine</span>
+              <span class="text-[10px] text-forest/50">16 November 2026</span>
+            </div>
+
+            <h3 class="editorial-title text-2xl leading-tight mb-3 group-hover:text-gold transition">
+              Does Expensive Wine Taste Better?
+            </h3>
+
+            <p class="text-xs uppercase tracking-wider text-forest/50 mb-4">
+              David Stephan · VinoCraft Asia
+            </p>
+
+            <p class="text-sm leading-7 text-forest/70">
+              What makes a bottle expensive? Explore the influence of
+              production, reputation, scarcity and personal taste on
+              the price we pay for wine.
+            </p>
+
+            <span class="inline-block mt-6 text-[10px] uppercase tracking-[0.2em] border-b border-gold pb-2">
+              Read more →
+            </span>
+          </a>
+        </article>
+
+
+        <!-- 03 -->
+        <article class="opinion-card flex-none w-[285px] sm:w-[330px]">
+          <a href="ADD-ARTICLE-URL-03" class="block group">
+            <div class="image-wrap aspect-[4/5] overflow-hidden bg-sand mb-6">
+              <!-- Replace with your real hospitality / technology photograph -->
+              <img
+                src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=850&q=85"
+                alt="Technology and digital innovation"
+                class="w-full h-full object-cover"
+                loading="lazy">
+            </div>
+
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-[10px] uppercase tracking-[0.2em] text-gold">03 · Hospitality</span>
+              <span class="text-[10px] text-forest/50">16 October 2026</span>
+            </div>
+
+            <h3 class="editorial-title text-2xl leading-tight mb-3 group-hover:text-gold transition">
+              AI in Hospitality: Where Are We in the Game?
+            </h3>
+
+            <p class="text-xs uppercase tracking-wider text-forest/50 mb-4">
+              Monica Tindall · Industry contributors
+            </p>
+
+            <p class="text-sm leading-7 text-forest/70">
+              Eleven chefs, owners and hotel leaders share where artificial
+              intelligence earns its place in hospitality, and where
+              they have drawn the line.
+            </p>
+
+            <span class="inline-block mt-6 text-[10px] uppercase tracking-[0.2em] border-b border-gold pb-2">
+              Read more →
+            </span>
+          </a>
+        </article>
+
+
+        <!-- 04 -->
+        <article class="opinion-card flex-none w-[285px] sm:w-[330px]">
+          <a href="ADD-ARTICLE-URL-04" class="block group">
+            <div class="image-wrap aspect-[4/5] overflow-hidden bg-sand mb-6">
+              <!-- Replace with your real Kuala Lumpur / haze photograph -->
+              <img
+                src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=850&q=85"
+                alt="City buildings in atmospheric light"
+                class="w-full h-full object-cover"
+                loading="lazy">
+            </div>
+
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-[10px] uppercase tracking-[0.2em] text-gold">04 · Environment</span>
+              <span class="text-[10px] text-forest/50">30 September 2026</span>
+            </div>
+
+            <h3 class="editorial-title text-2xl leading-tight mb-3 group-hover:text-gold transition">
+              Haze Affecting Klang Valley Restaurants, Hotels and Spas
+            </h3>
+
+            <p class="text-xs uppercase tracking-wider text-forest/50 mb-4">
+              Monica Tindall · Industry voices
+            </p>
+
+            <p class="text-sm leading-7 text-forest/70">
+              We asked hospitality operators how haze is affecting
+              business across the Klang Valley, from outdoor dining
+              to hotel and spa experiences.
+            </p>
+
+            <span class="inline-block mt-6 text-[10px] uppercase tracking-[0.2em] border-b border-gold pb-2">
+              Read more →
+            </span>
+          </a>
+        </article>
+
+
+        <!-- 05 -->
+        <article class="opinion-card flex-none w-[285px] sm:w-[330px]">
+          <a href="ADD-ARTICLE-URL-05" class="block group">
+            <div class="image-wrap aspect-[4/5] overflow-hidden bg-sand mb-6">
+              <!-- Replace with your real luxury hotel photograph -->
+              <img
+                src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=850&q=85"
+                alt="Luxury hotel swimming pool"
+                class="w-full h-full object-cover"
+                loading="lazy">
+            </div>
+
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-[10px] uppercase tracking-[0.2em] text-gold">05 · Travel</span>
+              <span class="text-[10px] text-forest/50">26 June 2026</span>
+            </div>
+
+            <h3 class="editorial-title text-2xl leading-tight mb-3 group-hover:text-gold transition">
+              What Makes a Luxury Hotel Experience?
+            </h3>
+
+            <p class="text-xs uppercase tracking-wider text-forest/50 mb-4">
+              Monica Tindall · Industry leaders
+            </p>
+
+            <p class="text-sm leading-7 text-forest/70">
+              Is luxury really about the price of a room? Industry
+              leaders and world travellers reflect on the experiences
+              that make a hotel stay memorable.
+            </p>
+
+            <span class="inline-block mt-6 text-[10px] uppercase tracking-[0.2em] border-b border-gold pb-2">
+              Read more →
+            </span>
+          </a>
+        </article>
+
+
+        <!-- 06 -->
+        <article class="opinion-card flex-none w-[285px] sm:w-[330px]">
+          <a href="ADD-ARTICLE-URL-06" class="block group">
+            <div class="image-wrap aspect-[4/5] overflow-hidden bg-sand mb-6">
+              <!-- Replace with your real restaurant water photograph -->
+              <img
+                src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=850&q=85"
+                alt="Water served at a restaurant table"
+                class="w-full h-full object-cover"
+                loading="lazy">
+            </div>
+
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-[10px] uppercase tracking-[0.2em] text-gold">06 · Dining</span>
+              <span class="text-[10px] text-forest/50">18 June 2026</span>
+            </div>
+
+            <h3 class="editorial-title text-2xl leading-tight mb-3 group-hover:text-gold transition">
+              Should Restaurants Charge for Water?
+            </h3>
+
+            <p class="text-xs uppercase tracking-wider text-forest/50 mb-4">
+              Monica Tindall · Restaurant culture
+            </p>
+
+            <p class="text-sm leading-7 text-forest/70">
+              Is charging for water really about the ringgit, or is it
+              about whether a restaurant makes its guests feel cared for?
+              A closer look at a surprisingly divisive menu question.
+            </p>
+
+            <span class="inline-block mt-6 text-[10px] uppercase tracking-[0.2em] border-b border-gold pb-2">
+              Read more →
+            </span>
+          </a>
+        </article>
+
+
+        <!-- 07 -->
+        <article class="opinion-card flex-none w-[285px] sm:w-[330px]">
+          <a href="ADD-ARTICLE-URL-07" class="block group">
+            <div class="image-wrap aspect-[4/5] overflow-hidden bg-sand mb-6">
+              <!-- Replace with your real food / sensory photograph -->
+              <img
+                src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=850&q=85"
+                alt="A thoughtfully prepared drink"
+                class="w-full h-full object-cover"
+                loading="lazy">
+            </div>
+
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-[10px] uppercase tracking-[0.2em] text-gold">07 · Food science</span>
+              <span class="text-[10px] text-forest/50">4 June 2026</span>
+            </div>
+
+            <h3 class="editorial-title text-2xl leading-tight mb-3 group-hover:text-gold transition">
+              Flavour Is an Illusion: How Your Brain Creates What You Taste
+            </h3>
+
+            <p class="text-xs uppercase tracking-wider text-forest/50 mb-4">
+              Danny Leong · Words
+            </p>
+
+            <p class="text-sm leading-7 text-forest/70">
+              Flavour is more than what happens on your tongue.
+              Discover how the brain, senses and surroundings shape
+              the way we experience food and drink.
+            </p>
+
+            <span class="inline-block mt-6 text-[10px] uppercase tracking-[0.2em] border-b border-gold pb-2">
+              Read more →
+            </span>
+          </a>
+        </article>
+
+
+        <!-- 08 -->
+        <article class="opinion-card flex-none w-[285px] sm:w-[330px]">
+          <a href="ADD-ARTICLE-URL-08" class="block group">
+            <div class="image-wrap aspect-[4/5] overflow-hidden bg-sand mb-6">
+              <!-- Replace with your real sourdough photograph -->
+              <img
+                src="https://images.unsplash.com/photo-1585478259715-876acc5be8eb?auto=format&fit=crop&w=850&q=85"
+                alt="Fresh artisan sourdough bread"
+                class="w-full h-full object-cover"
+                loading="lazy">
+            </div>
+
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-[10px] uppercase tracking-[0.2em] text-gold">08 · Baking</span>
+              <span class="text-[10px] text-forest/50">12 May 2026</span>
+            </div>
+
+            <h3 class="editorial-title text-2xl leading-tight mb-3 group-hover:text-gold transition">
+              Tropical Sourdough: Soft Crusts & Humidity Hacks
+            </h3>
+
+            <p class="text-xs uppercase tracking-wider text-forest/50 mb-4">
+              Monica Tindall · Baking
+            </p>
+
+            <p class="text-sm leading-7 text-forest/70">
+              Sourdough in Southeast Asia has developed its own
+              character. A look at how tropical conditions have
+              inspired a different approach to artisan bread.
+            </p>
+
+            <span class="inline-block mt-6 text-[10px] uppercase tracking-[0.2em] border-b border-gold pb-2">
+              Read more →
+            </span>
+          </a>
+        </article>
+
+
+        <!-- 09 -->
+        <article class="opinion-card flex-none w-[285px] sm:w-[330px]">
+          <a href="ADD-ARTICLE-URL-09" class="block group">
+            <div class="image-wrap aspect-[4/5] overflow-hidden bg-sand mb-6">
+              <!-- Replace with your real coffee photograph -->
+              <img
+                src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=850&q=85"
+                alt="Iced coffee in a glass"
+                class="w-full h-full object-cover"
+                loading="lazy">
+            </div>
+
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-[10px] uppercase tracking-[0.2em] text-gold">09 · Coffee</span>
+              <span class="text-[10px] text-forest/50">5 May 2026</span>
+            </div>
+
+            <h3 class="editorial-title text-2xl leading-tight mb-3 group-hover:text-gold transition">
+              Iced Latte vs Hot Latte – What's the Difference?
+            </h3>
+
+            <p class="text-xs uppercase tracking-wider text-forest/50 mb-4">
+              Monica Tindall · Coffee culture
+            </p>
+
+            <p class="text-sm leading-7 text-forest/70">
+              Why does the same coffee taste different when served
+              hot or cold? Explore how temperature can influence
+              the flavour and experience of your latte.
+            </p>
+
+            <span class="inline-block mt-6 text-[10px] uppercase tracking-[0.2em] border-b border-gold pb-2">
+              Read more →
+            </span>
+          </a>
+        </article>
+
+
+        <!-- 10 -->
+        <article class="opinion-card flex-none w-[285px] sm:w-[330px]">
+          <a href="ADD-ARTICLE-URL-10" class="block group">
+            <div class="image-wrap aspect-[4/5] overflow-hidden bg-sand mb-6">
+              <!-- Replace with your real restaurant menu photograph -->
+              <img
+                src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=850&q=85"
+                alt="Beautifully presented restaurant dining"
+                class="w-full h-full object-cover"
+                loading="lazy">
+            </div>
+
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-[10px] uppercase tracking-[0.2em] text-gold">10 · Restaurant culture</span>
+              <span class="text-[10px] text-forest/50">28 April 2026</span>
+            </div>
+
+            <h3 class="editorial-title text-2xl leading-tight mb-3 group-hover:text-gold transition">
+              Restaurant Menu Design – The Engineered Appetite
+            </h3>
+
+            <p class="text-xs uppercase tracking-wider text-forest/50 mb-4">
+              Monica Tindall · Restaurant design
+            </p>
+
+            <p class="text-sm leading-7 text-forest/70">
+              Why do you order the steak instead of the fish?
+              Discover how restaurant menus influence attention,
+              appetite and the choices we make at the table.
+            </p>
+
+            <span class="inline-block mt-6 text-[10px] uppercase tracking-[0.2em] border-b border-gold pb-2">
+              Read more →
+            </span>
+          </a>
+        </article>
+
+      </div>
+
+
+      <!-- SLIDER FOOTER -->
+      <div class="flex items-center justify-between border-t border-forest/15 pt-6 mt-4">
+        <p class="text-[10px] uppercase tracking-[0.2em] text-forest/50">
+          Scroll to explore all ten perspectives
+        </p>
+
+        <div class="flex items-center gap-2 text-gold text-xs">
+          <span>DRAG</span>
+          <span class="text-lg">⟶</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- EDITORIAL STATEMENT -->
+  <section class="bg-sand py-20 md:py-28">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+
+      <p class="text-gold uppercase tracking-[0.25em] text-[10px] mb-7">
+        Beyond the plate
+      </p>
+
+      <h2 class="editorial-title text-4xl md:text-5xl leading-tight mb-8">
+        The best experiences<br>
+        <span class="italic text-sage">start with a point of view.</span>
+      </h2>
+
+      <p class="text-forest/70 text-sm md:text-base leading-8 max-w-2xl mx-auto">
+        We believe food, drink and travel are about more than what is
+        served. They are shaped by people, ideas, culture, science,
+        creativity and the small details that make an experience special.
+        Our opinion pieces invite you to look a little closer.
+      </p>
+
+      <div class="w-14 h-px bg-gold mx-auto mt-10"></div>
+
+    </div>
+  </section>
+
+
+  <!-- CONTRIBUTE CTA -->
+  <section class="bg-forest text-cream py-20 md:py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col md:flex-row md:items-center md:justify-between gap-10">
+
+      <div class="max-w-2xl">
+        <p class="text-gold uppercase tracking-[0.25em] text-[10px] mb-5">
+          Join the conversation
+        </p>
+
+        <h2 class="editorial-title text-4xl md:text-5xl leading-tight mb-6">
+          Have a perspective<br>
+          worth sharing?
+        </h2>
+
+        <p class="text-cream/65 text-sm leading-7 max-w-xl">
+          We welcome thoughtful ideas and informed perspectives from
+          people working across food, wine, coffee, hospitality,
+          wellness and travel.
+        </p>
+      </div>
+
+      <div>
+        <a href="mailto:hello@theyumlist.com?subject=Opinion%20Contribution"
+           class="inline-block border border-gold text-cream px-8 py-5 text-[10px] uppercase tracking-[0.2em] hover:bg-gold transition">
+          Pitch an opinion →
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="bg-forest border-t border-white/10 text-cream/70">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-12">
+
+      <div class="flex flex-col md:flex-row justify-between gap-10">
+
+        <div>
+          <a href="index.html" class="editorial-title text-3xl text-cream font-semibold">
+            The Yum List<span class="text-gold">.</span>
+          </a>
+
+          <p class="text-xs leading-6 mt-4 max-w-xs text-cream/50">
+            A world of food, travel, people and experiences worth discovering.
+          </p>
+        </div>
+
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.2em] text-gold mb-5">Explore</p>
+          <div class="flex flex-col gap-3 text-xs">
+            <a href="index.html" class="hover:text-white">Home</a>
+            <a href="chefs.html" class="hover:text-white">Chefs</a>
+            <a href="spa-wellness.html" class="hover:text-white">Spa & Wellness</a>
+            <a href="interviews.html" class="hover:text-white">Interviews</a>
+            <a href="opinions.html" class="hover:text-white">Opinions</a>
+            <a href="advertise.html" class="hover:text-white">Advertise With Us</a>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.2em] text-gold mb-5">Connect</p>
+          <div class="flex flex-col gap-3 text-xs">
+            <a href="mailto:hello@theyumlist.com" class="hover:text-white">Email The Yum List</a>
+            <a href="https://www.instagram.com/theyumlist/" target="_blank" rel="noopener" class="hover:text-white">Instagram</a>
+            <a href="https://www.facebook.com/TheYumList/" target="_blank" rel="noopener" class="hover:text-white">Facebook</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="border-t border-white/10 mt-12 pt-6 flex flex-col md:flex-row justify-between gap-3 text-[10px] tracking-wider text-cream/40">
+        <p>© 2026 The Yum List. All rights reserved.</p>
+        <p>Independent food, travel & lifestyle editorial.</p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- SLIDER & MOBILE MENU -->
+  <script>
+    const track = document.getElementById('opinionTrack');
+    const leftButton = document.getElementById('slideLeft');
+    const rightButton = document.getElementById('slideRight');
+
+    leftButton.addEventListener('click', () => {
+      track.scrollBy({
+        left: -360,
+        behavior: 'smooth'
+      });
+    });
+
+    rightButton.addEventListener('click', () => {
+      track.scrollBy({
+        left: 360,
+        behavior: 'smooth'
+      });
+    });
+
+    // Mouse drag support for desktop
+    let isDown = false;
+    let startX;
+    let scrollStart;
+
+    track.addEventListener('mousedown', (event) => {
+      isDown = true;
+      track.classList.add('dragging');
+      startX = event.pageX;
+      scrollStart = track.scrollLeft;
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDown = false;
+      track.classList.remove('dragging');
+    });
+
+    track.addEventListener('mouseleave', () => {
+      isDown = false;
+      track.classList.remove('dragging');
+    });
+
+    track.addEventListener('mousemove', (event) => {
+      if (!isDown) return;
+      event.preventDefault();
+      const distance = (event.pageX - startX) * 1.2;
+      track.scrollLeft = scrollStart - distance;
+    });
+
+    // Mobile navigation
+    const menuButton = document.getElementById('menuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuButton.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      mobileMenu.classList.toggle('flex');
+    });
+  </script>
+
+</body>
+</html>

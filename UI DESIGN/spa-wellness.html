@@ -1,0 +1,992 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Global Spa & Wellness | The Yum List</title>
+<meta name="description" content="Discover exceptional spa therapists, wellness practitioners, holistic experiences and luxury retreats worldwide with The Yum List.">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        forest: '#293C32',
+        sage: '#899581',
+        cream: '#F7F5EF',
+        sand: '#EAE5D9',
+        gold: '#B69A68',
+        blush: '#E9DFD4'
+      },
+      fontFamily: {
+        serif: ['Playfair Display', 'serif'],
+        sans: ['DM Sans', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+
+<style>
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+}
+
+.hero {
+  background:
+    linear-gradient(rgba(20,35,27,.30),rgba(20,35,27,.58)),
+    url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=2200&q=90');
+  background-position: center;
+  background-size: cover;
+}
+
+.therapist-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+  padding-bottom: 15px;
+}
+
+.therapist-track::-webkit-scrollbar {
+  display: none;
+}
+
+.therapist-track:active {
+  cursor: grabbing;
+}
+
+.therapist-card {
+  flex: 0 0 285px;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .therapist-card {
+    flex-basis: 325px;
+  }
+}
+
+.therapist-image {
+  overflow: hidden;
+}
+
+.therapist-image img {
+  transition: transform .7s ease;
+}
+
+.therapist-card:hover .therapist-image img {
+  transform: scale(1.06);
+}
+
+.wellness-image {
+  overflow: hidden;
+}
+
+.wellness-image img {
+  transition: transform .7s ease;
+}
+
+.wellness-image:hover img {
+  transform: scale(1.06);
+}
+
+</style>
+</head>
+
+<body class="bg-cream text-forest">
+
+<!-- NAVIGATION -->
+
+<header class="sticky top-0 z-50 bg-cream border-b border-forest/10">
+
+<div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+<div class="h-20 flex items-center justify-between">
+
+<a href="index.html">
+<h1 class="font-serif text-2xl md:text-3xl font-bold tracking-wider">
+THE YUM LIST
+</h1>
+<p class="text-[9px] tracking-[4px] uppercase text-sage">
+Gourmet Travel Worldwide
+</p>
+</a>
+
+<nav class="hidden lg:flex gap-7 text-xs uppercase tracking-widest">
+
+<a href="index.html" class="hover:text-gold">Home</a>
+<a href="chefs.html" class="hover:text-gold">Chefs</a>
+<a href="#therapists" class="hover:text-gold">Therapists</a>
+<a href="#experiences" class="hover:text-gold">Experiences</a>
+<a href="#retreats" class="hover:text-gold">Wellness Retreats</a>
+
+</nav>
+
+<button id="menuBtn" class="lg:hidden text-2xl"
+aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+</div>
+
+<nav id="mobileMenu" class="hidden flex-col gap-5 pb-6 text-sm uppercase tracking-widest lg:hidden">
+<a href="index.html">Home</a>
+<a href="chefs.html">Chefs</a>
+<a href="#therapists">Therapists</a>
+<a href="#experiences">Experiences</a>
+<a href="#retreats">Wellness Retreats</a>
+</nav>
+
+</div>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero min-h-[620px] md:min-h-[730px] flex items-center justify-center text-center text-white px-6">
+
+<div class="max-w-4xl">
+
+<p class="text-xs uppercase tracking-[5px] mb-8">
+Wellness · Balance · Reconnection
+</p>
+
+<h2 class="font-serif text-5xl md:text-7xl leading-tight mb-8">
+The Art of<br>
+<span class="italic text-[#D7C5A0]">Wellbeing.</span>
+</h2>
+
+<p class="text-sm md:text-lg leading-8 text-white/85 max-w-2xl mx-auto mb-10">
+Discover exceptional wellness professionals, beautiful
+spa destinations and restorative experiences that
+celebrate the art of living well.
+</p>
+
+<a href="#therapists"
+class="inline-block bg-cream text-forest px-9 py-4 text-xs uppercase tracking-[3px] hover:bg-gold hover:text-white transition">
+Discover Our Therapists →
+</a>
+
+</div>
+</section>
+
+
+<!-- INTRODUCTION -->
+
+<section class="py-24 px-6">
+
+<div class="max-w-3xl mx-auto text-center">
+
+<p class="text-gold uppercase tracking-[4px] text-xs mb-5">
+A journey towards wellbeing
+</p>
+
+<h2 class="font-serif text-3xl md:text-5xl leading-tight mb-8">
+Nurture the body.<br>
+Restore the mind. Reconnect with yourself.
+</h2>
+
+<p class="text-gray-500 text-sm md:text-base leading-8">
+Wellness is an experience that goes beyond relaxation.
+From expert massage therapists and holistic practitioners
+to luxury spa professionals and wellness specialists,
+we celebrate the people who make wellbeing meaningful.
+Discover their expertise, approach and professional journeys.
+</p>
+
+</div>
+</section>
+
+
+<!-- THERAPIST DIRECTORY -->
+
+<section id="therapists" class="bg-[#EFEBE1] py-20">
+
+<div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+<div class="flex flex-col md:flex-row justify-between md:items-end gap-6 mb-12">
+
+<div>
+<p class="text-gold text-xs uppercase tracking-[4px] mb-4">
+The people behind wellbeing
+</p>
+
+<h2 class="font-serif text-4xl md:text-5xl">
+Meet Our Professionals
+</h2>
+
+<p class="text-gray-500 text-sm mt-4">
+Explore ten inspiring wellness professionals.
+</p>
+</div>
+
+<div class="flex gap-3">
+
+<button id="prevBtn"
+aria-label="Previous therapists"
+class="w-12 h-12 border border-forest rounded-full hover:bg-forest hover:text-white transition text-lg">
+←
+</button>
+
+<button id="nextBtn"
+aria-label="Next therapists"
+class="w-12 h-12 border border-forest rounded-full hover:bg-forest hover:text-white transition text-lg">
+→
+</button>
+
+</div>
+</div>
+
+
+<!-- TEN PROFESSIONALS -->
+
+<div id="therapistTrack" class="therapist-track">
+
+
+<!-- 01 -->
+
+<article class="therapist-card bg-cream">
+
+<div class="therapist-image aspect-[4/5]">
+<img
+src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=85"
+alt="Spa massage therapist"
+class="w-full h-full object-cover">
+</div>
+
+<div class="p-6">
+
+<p class="text-gold uppercase tracking-widest text-[10px] mb-3">
+Massage Therapy
+</p>
+
+<h3 class="font-serif text-2xl mb-2">Therapist One</h3>
+
+<p class="text-gray-500 text-xs mb-4">
+Switzerland · Spa Therapist
+</p>
+
+<p class="text-gray-500 text-sm leading-6 mb-6">
+Specialising in restorative massage and personalised
+relaxation experiences.
+</p>
+
+<a href="therapist-01.html" class="text-xs uppercase tracking-widest border-b border-forest pb-2 hover:text-gold">
+Discover Professional →
+</a>
+
+</div>
+</article>
+
+
+<!-- 02 -->
+
+<article class="therapist-card bg-cream">
+
+<div class="therapist-image aspect-[4/5]">
+<img
+src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=85"
+alt="Wellness and facial specialist"
+class="w-full h-full object-cover">
+</div>
+
+<div class="p-6">
+
+<p class="text-gold uppercase tracking-widest text-[10px] mb-3">
+Facial Treatments
+</p>
+
+<h3 class="font-serif text-2xl mb-2">Therapist Two</h3>
+
+<p class="text-gray-500 text-xs mb-4">
+France · Skincare Specialist
+</p>
+
+<p class="text-gray-500 text-sm leading-6 mb-6">
+Dedicated to personalised facial care, skin treatments
+and professional beauty rituals.
+</p>
+
+<a href="therapist-02.html" class="text-xs uppercase tracking-widest border-b border-forest pb-2 hover:text-gold">
+Discover Professional →
+</a>
+
+</div>
+</article>
+
+
+<!-- 03 -->
+
+<article class="therapist-card bg-cream">
+
+<div class="therapist-image aspect-[4/5]">
+<img
+src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=85"
+alt="Luxury spa treatment"
+class="w-full h-full object-cover">
+</div>
+
+<div class="p-6">
+
+<p class="text-gold uppercase tracking-widest text-[10px] mb-3">
+Holistic Wellness
+</p>
+
+<h3 class="font-serif text-2xl mb-2">Therapist Three</h3>
+
+<p class="text-gray-500 text-xs mb-4">
+Thailand · Holistic Practitioner
+</p>
+
+<p class="text-gray-500 text-sm leading-6 mb-6">
+A holistic approach to relaxation, mindful living
+and personalised wellness rituals.
+</p>
+
+<a href="therapist-03.html" class="text-xs uppercase tracking-widest border-b border-forest pb-2 hover:text-gold">
+Discover Professional →
+</a>
+
+</div>
+</article>
+
+
+<!-- 04 -->
+
+<article class="therapist-card bg-cream">
+
+<div class="therapist-image aspect-[4/5]">
+<img
+src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=85"
+alt="Luxury spa wellness experience"
+class="w-full h-full object-cover">
+</div>
+
+<div class="p-6">
+
+<p class="text-gold uppercase tracking-widest text-[10px] mb-3">
+Aromatherapy
+</p>
+
+<h3 class="font-serif text-2xl mb-2">Therapist Four</h3>
+
+<p class="text-gray-500 text-xs mb-4">
+United Kingdom · Spa Specialist
+</p>
+
+<p class="text-gray-500 text-sm leading-6 mb-6">
+Creating relaxing spa experiences inspired by
+aromatic oils and carefully selected treatments.
+</p>
+
+<a href="therapist-04.html" class="text-xs uppercase tracking-widest border-b border-forest pb-2 hover:text-gold">
+Discover Professional →
+</a>
+
+</div>
+</article>
+
+
+<!-- 05 -->
+
+<article class="therapist-card bg-cream">
+
+<div class="therapist-image aspect-[4/5]">
+<img
+src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=85"
+alt="Spa massage and body therapy"
+class="w-full h-full object-cover">
+</div>
+
+<div class="p-6">
+
+<p class="text-gold uppercase tracking-widest text-[10px] mb-3">
+Body Treatments
+</p>
+
+<h3 class="font-serif text-2xl mb-2">Therapist Five</h3>
+
+<p class="text-gray-500 text-xs mb-4">
+Italy · Body Treatment Specialist
+</p>
+
+<p class="text-gray-500 text-sm leading-6 mb-6">
+Passionate about professional body treatments
+and relaxing spa experiences.
+</p>
+
+<a href="therapist-05.html" class="text-xs uppercase tracking-widest border-b border-forest pb-2 hover:text-gold">
+Discover Professional →
+</a>
+
+</div>
+</article>
+
+
+<!-- 06 -->
+
+<article class="therapist-card bg-cream">
+
+<div class="therapist-image aspect-[4/5]">
+<img
+src="https://images.unsplash.com/photo-1591343395082-e120087004b4?auto=format&fit=crop&w=800&q=85"
+alt="Wellness massage specialist"
+class="w-full h-full object-cover">
+</div>
+
+<div class="p-6">
+
+<p class="text-gold uppercase tracking-widest text-[10px] mb-3">
+Deep Tissue Massage
+</p>
+
+<h3 class="font-serif text-2xl mb-2">Therapist Six</h3>
+
+<p class="text-gray-500 text-xs mb-4">
+Australia · Massage Specialist
+</p>
+
+<p class="text-gray-500 text-sm leading-6 mb-6">
+Focused on professional massage techniques
+and individual client comfort.
+</p>
+
+<a href="therapist-06.html" class="text-xs uppercase tracking-widest border-b border-forest pb-2 hover:text-gold">
+Discover Professional →
+</a>
+
+</div>
+</article>
+
+
+<!-- 07 -->
+
+<article class="therapist-card bg-cream">
+
+<div class="therapist-image aspect-[4/5]">
+<img
+src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=85"
+alt="Yoga and mindfulness practitioner"
+class="w-full h-full object-cover">
+</div>
+
+<div class="p-6">
+
+<p class="text-gold uppercase tracking-widest text-[10px] mb-3">
+Yoga & Mindfulness
+</p>
+
+<h3 class="font-serif text-2xl mb-2">Therapist Seven</h3>
+
+<p class="text-gray-500 text-xs mb-4">
+India · Yoga Practitioner
+</p>
+
+<p class="text-gray-500 text-sm leading-6 mb-6">
+Promoting mindful movement, relaxation
+and balanced wellness practices.
+</p>
+
+<a href="therapist-07.html" class="text-xs uppercase tracking-widest border-b border-forest pb-2 hover:text-gold">
+Discover Professional →
+</a>
+
+</div>
+</article>
+
+
+<!-- 08 -->
+
+<article class="therapist-card bg-cream">
+
+<div class="therapist-image aspect-[4/5]">
+<img
+src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=800&q=85"
+alt="Luxury wellness retreat"
+class="w-full h-full object-cover">
+</div>
+
+<div class="p-6">
+
+<p class="text-gold uppercase tracking-widest text-[10px] mb-3">
+Wellness Retreats
+</p>
+
+<h3 class="font-serif text-2xl mb-2">Therapist Eight</h3>
+
+<p class="text-gray-500 text-xs mb-4">
+Bali · Wellness Consultant
+</p>
+
+<p class="text-gray-500 text-sm leading-6 mb-6">
+Supporting restorative experiences through
+wellness programmes and retreat activities.
+</p>
+
+<a href="therapist-08.html" class="text-xs uppercase tracking-widest border-b border-forest pb-2 hover:text-gold">
+Discover Professional →
+</a>
+
+</div>
+</article>
+
+
+<!-- 09 -->
+
+<article class="therapist-card bg-cream">
+
+<div class="therapist-image aspect-[4/5]">
+<img
+src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=85"
+alt="Professional beauty and spa treatment"
+class="w-full h-full object-cover">
+</div>
+
+<div class="p-6">
+
+<p class="text-gold uppercase tracking-widest text-[10px] mb-3">
+Beauty & Skincare
+</p>
+
+<h3 class="font-serif text-2xl mb-2">Therapist Nine</h3>
+
+<p class="text-gray-500 text-xs mb-4">
+South Africa · Beauty Therapist
+</p>
+
+<p class="text-gray-500 text-sm leading-6 mb-6">
+Celebrating personalised beauty treatments
+and professional skincare experiences.
+</p>
+
+<a href="therapist-09.html" class="text-xs uppercase tracking-widest border-b border-forest pb-2 hover:text-gold">
+Discover Professional →
+</a>
+
+</div>
+</article>
+
+
+<!-- 10 -->
+
+<article class="therapist-card bg-cream">
+
+<div class="therapist-image aspect-[4/5]">
+<img
+src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=85"
+alt="Professional spa therapist"
+class="w-full h-full object-cover">
+</div>
+
+<div class="p-6">
+
+<p class="text-gold uppercase tracking-widest text-[10px] mb-3">
+Luxury Spa Experiences
+</p>
+
+<h3 class="font-serif text-2xl mb-2">Therapist Ten</h3>
+
+<p class="text-gray-500 text-xs mb-4">
+United Arab Emirates · Spa Professional
+</p>
+
+<p class="text-gray-500 text-sm leading-6 mb-6">
+Delivering personalised luxury spa experiences
+with attention to comfort and hospitality.
+</p>
+
+<a href="therapist-10.html" class="text-xs uppercase tracking-widest border-b border-forest pb-2 hover:text-gold">
+Discover Professional →
+</a>
+
+</div>
+</article>
+
+
+</div>
+
+
+<div class="mt-5 flex justify-between items-center">
+<p class="text-xs text-gray-500 uppercase tracking-widest">
+← Swipe or drag to explore →
+</p>
+<p class="text-xs text-gray-400 hidden md:block">
+10 featured profile examples
+</p>
+</div>
+
+</div>
+</section>
+
+
+<!-- SPA EXPERIENCES -->
+
+<section id="experiences" class="py-24 px-6">
+
+<div class="max-w-7xl mx-auto">
+
+<div class="text-center mb-14">
+
+<p class="text-gold uppercase tracking-[4px] text-xs mb-5">
+The wellness experience
+</p>
+
+<h2 class="font-serif text-4xl md:text-5xl">
+Discover the art of relaxation.
+</h2>
+
+<p class="text-gray-500 text-sm mt-5 max-w-xl mx-auto leading-7">
+Explore the different disciplines and experiences
+that make the wellness world so extraordinary.
+</p>
+
+</div>
+
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+
+<div class="wellness-image">
+<img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=85"
+alt="Massage therapy" class="w-full aspect-[4/3] object-cover">
+
+<h3 class="font-serif text-2xl mt-5">Massage & Body Therapy</h3>
+<p class="text-gray-500 text-sm mt-2 leading-6">
+Discover professional massage and restorative body treatments.
+</p>
+</div>
+
+
+<div class="wellness-image">
+<img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=85"
+alt="Skincare treatment" class="w-full aspect-[4/3] object-cover">
+
+<h3 class="font-serif text-2xl mt-5">Beauty & Skincare</h3>
+<p class="text-gray-500 text-sm mt-2 leading-6">
+Professional skincare rituals and personalised beauty experiences.
+</p>
+</div>
+
+
+<div class="wellness-image">
+<img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=85"
+alt="Yoga and wellness" class="w-full aspect-[4/3] object-cover">
+
+<h3 class="font-serif text-2xl mt-5">Yoga & Mindfulness</h3>
+<p class="text-gray-500 text-sm mt-2 leading-6">
+Movement, meditation and practices for mindful living.
+</p>
+</div>
+
+
+<div class="wellness-image">
+<img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=85"
+alt="Luxury spa" class="w-full aspect-[4/3] object-cover">
+
+<h3 class="font-serif text-2xl mt-5">Luxury Spa Rituals</h3>
+<p class="text-gray-500 text-sm mt-2 leading-6">
+Discover exceptional spa environments and treatments.
+</p>
+</div>
+
+
+<div class="wellness-image">
+<img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=900&q=85"
+alt="Holistic wellness" class="w-full aspect-[4/3] object-cover">
+
+<h3 class="font-serif text-2xl mt-5">Holistic Wellbeing</h3>
+<p class="text-gray-500 text-sm mt-2 leading-6">
+Explore holistic approaches to relaxation and self-care.
+</p>
+</div>
+
+
+<div class="wellness-image">
+<img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=900&q=85"
+alt="Spa retreat" class="w-full aspect-[4/3] object-cover">
+
+<h3 class="font-serif text-2xl mt-5">Wellness Escapes</h3>
+<p class="text-gray-500 text-sm mt-2 leading-6">
+Beautiful retreats designed around relaxation and wellbeing.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- RETREATS -->
+
+<section id="retreats" class="bg-forest text-white py-24 px-6">
+
+<div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-14 items-center">
+
+<div>
+
+<p class="text-gold uppercase tracking-[4px] text-xs mb-6">
+Escape. Restore. Reconnect.
+</p>
+
+<h2 class="font-serif text-4xl md:text-5xl leading-tight mb-8">
+Where wellness<br>
+becomes a journey.
+</h2>
+
+<p class="text-white/70 text-sm leading-8 mb-9">
+From secluded tropical retreats to sophisticated urban spas,
+discover beautiful destinations where hospitality,
+relaxation and wellbeing come together.
+</p>
+
+<a href="index.html#wellness"
+class="inline-block border border-gold text-gold px-8 py-4 text-xs tracking-widest uppercase hover:bg-gold hover:text-white transition">
+Explore Wellness Destinations →
+</a>
+
+</div>
+
+<img
+src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1100&q=85"
+alt="Luxury wellness resort"
+class="w-full h-[430px] object-cover">
+
+</div>
+</section>
+
+
+<!-- PROFESSIONAL CONTRIBUTIONS -->
+
+<section class="py-24 px-6">
+
+<div class="max-w-3xl mx-auto text-center">
+
+<p class="text-gold uppercase tracking-[4px] text-xs mb-5">
+For wellness professionals
+</p>
+
+<h2 class="font-serif text-4xl md:text-5xl mb-7">
+Your expertise deserves to be discovered.
+</h2>
+
+<p class="text-gray-500 text-sm leading-8 mb-9">
+Are you a qualified spa therapist, massage professional,
+beauty specialist, holistic practitioner or wellness expert?
+
+We welcome relevant introductions and selected editorial
+contributions from professionals around the world.
+
+All profiles and editorial features are subject to
+independent editorial review.
+</p>
+
+<a href="mailto:hello@theyumlist.com?subject=Wellness%20Professional%20Introduction"
+class="inline-block bg-forest text-white px-9 py-4 text-xs uppercase tracking-widest hover:bg-gold transition">
+Introduce Yourself →
+</a>
+
+</div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer id="contact" class="bg-forest text-white pt-16 pb-8 px-6">
+
+<div class="max-w-7xl mx-auto">
+
+<div class="grid md:grid-cols-3 gap-12 pb-14">
+
+<div>
+
+<h2 class="font-serif text-3xl mb-3">THE YUM LIST</h2>
+
+<p class="text-gold text-[9px] tracking-[4px] uppercase mb-6">
+Gourmet Travel Worldwide
+</p>
+
+<p class="text-white/60 text-sm leading-7 max-w-xs">
+Independent discoveries, remarkable experiences
+and inspiration from around the world.
+</p>
+
+</div>
+
+
+<div>
+
+<h3 class="text-gold uppercase tracking-widest text-xs mb-7">
+Explore
+</h3>
+
+<div class="flex flex-col gap-4 text-sm text-white/70">
+
+<a href="index.html" class="hover:text-gold">Home</a>
+<a href="chefs.html" class="hover:text-gold">Chefs</a>
+<a href="#therapists" class="hover:text-gold">Therapists</a>
+<a href="#experiences" class="hover:text-gold">Experiences</a>
+<a href="#retreats" class="hover:text-gold">Retreats</a>
+
+</div>
+</div>
+
+
+<div>
+
+<h3 class="text-gold uppercase tracking-widest text-xs mb-7">
+Get in touch
+</h3>
+
+<p class="text-white/60 text-sm leading-7 mb-5">
+For editorial enquiries, professional introductions
+and partnerships:
+</p>
+
+<a href="mailto:hello@theyumlist.com" class="text-sm hover:text-gold">
+hello@theyumlist.com
+</a>
+
+</div>
+
+</div>
+
+
+<div class="border-t border-white/15 pt-8 flex flex-col md:flex-row justify-between gap-5 text-xs text-white/50">
+
+<p>Copyright © 2026 The Yum List. All rights reserved.</p>
+
+<p>Independent gourmet travel media.</p>
+
+<a href="https://www.wpzoom.com/" target="_blank" rel="noopener noreferrer" class="hover:text-gold">
+Designed by WPZOOM
+</a>
+
+</div>
+
+</div>
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// MOBILE MENU
+
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+
+menuBtn.addEventListener('click', () => {
+
+  const opening = mobileMenu.classList.contains('hidden');
+
+  mobileMenu.classList.toggle('hidden');
+  mobileMenu.classList.toggle('flex');
+
+  menuBtn.textContent = opening ? '✕' : '☰';
+  menuBtn.setAttribute('aria-expanded', String(opening));
+
+});
+
+mobileMenu.querySelectorAll('a').forEach(link => {
+
+  link.addEventListener('click', () => {
+
+    mobileMenu.classList.add('hidden');
+    mobileMenu.classList.remove('flex');
+
+    menuBtn.textContent = '☰';
+    menuBtn.setAttribute('aria-expanded', 'false');
+
+  });
+
+});
+
+
+// HORIZONTAL SLIDER
+
+const track = document.getElementById('therapistTrack');
+
+const nextBtn = document.getElementById('nextBtn');
+const prevBtn = document.getElementById('prevBtn');
+
+function scrollTherapists(direction) {
+
+  track.scrollBy({
+    left: direction * (track.clientWidth * 0.8),
+    behavior: 'smooth'
+  });
+
+}
+
+nextBtn.addEventListener('click', () => scrollTherapists(1));
+prevBtn.addEventListener('click', () => scrollTherapists(-1));
+
+
+// MOUSE DRAG
+
+let isDown = false;
+let startX = 0;
+let scrollLeft = 0;
+let dragged = false;
+
+track.addEventListener('mousedown', (e) => {
+
+  isDown = true;
+  dragged = false;
+  startX = e.pageX;
+  scrollLeft = track.scrollLeft;
+
+});
+
+track.addEventListener('mouseleave', () => {
+  isDown = false;
+});
+
+track.addEventListener('mouseup', () => {
+  isDown = false;
+});
+
+track.addEventListener('mousemove', (e) => {
+
+  if (!isDown) return;
+
+  const distance = e.pageX - startX;
+
+  if (Math.abs(distance) > 5) {
+    dragged = true;
+  }
+
+  if (dragged) {
+    e.preventDefault();
+    track.scrollLeft = scrollLeft - distance;
+  }
+
+});
+
+track.querySelectorAll('a').forEach(link => {
+
+  link.addEventListener('click', (e) => {
+    if (dragged) {
+      e.preventDefault();
+    }
+  });
+
+});
+
+</script>
+
+</body>
+</html>

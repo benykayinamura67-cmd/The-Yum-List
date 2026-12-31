@@ -1,0 +1,1834 @@
+
+/* =========================================================
+   THE YUM LIST — MASTER SHARED STYLESHEET
+   Luxury Header • Navigation • Dropdowns • App Dock • Footer
+   One consistent stylesheet for every website page
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+
+/* =========================================================
+   01. BRAND SYSTEM
+========================================================= */
+
+:root {
+  --yl-forest: #293c32;
+  --yl-forest-dark: #1e2c24;
+  --yl-cream: #f7f5ef;
+  --yl-white: #ffffff;
+
+  --yl-gold: #bd9b62;
+  --yl-gold-light: #dfc79b;
+  --yl-gold-dark: #967746;
+
+  --yl-ink: #171715;
+  --yl-text: #393832;
+  --yl-muted: #77766f;
+
+  --yl-border: rgba(41, 60, 50, 0.13);
+  --yl-shadow: 0 16px 42px rgba(0, 0, 0, 0.12);
+
+  --yl-heading: 'Playfair Display', Georgia, serif;
+  --yl-body: 'DM Sans', Arial, sans-serif;
+
+  --yl-header-height: 82px;
+  --yl-max-width: 1440px;
+}
+
+
+/* =========================================================
+   02. SHARED RESET
+========================================================= */
+
+#navbar *,
+#mobileNav *,
+.chef-footer *,
+.chef-app-dock * {
+  box-sizing: border-box;
+}
+
+#navbar,
+#mobileNav,
+.chef-footer,
+.chef-app-dock {
+  font-family: var(--yl-body);
+}
+
+#navbar a,
+#mobileNav a,
+.chef-footer a,
+.chef-app-dock a {
+  text-decoration: none;
+}
+
+#navbar button,
+#mobileNav button {
+  font-family: inherit;
+}
+
+#navbar a,
+#navbar button,
+#mobileNav a,
+#mobileNav button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================================
+   03. HEADER
+========================================================= */
+
+#navbar {
+  position: sticky;
+  top: 0;
+  z-index: 3000;
+  width: 100%;
+
+  background: rgba(247, 245, 239, 0.98);
+  border-bottom: 1px solid var(--yl-border);
+
+  box-shadow: 0 3px 18px rgba(0, 0, 0, 0.035);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.navbar-container {
+  width: min(calc(100% - 70px), var(--yl-max-width));
+  min-height: var(--yl-header-height);
+
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+
+/* =========================================================
+   04. BRAND LOGO
+========================================================= */
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.brand-logo img {
+  display: block;
+  width: auto;
+  max-width: 190px;
+  max-height: 58px;
+  object-fit: contain;
+}
+
+.brand-wordmark {
+  color: var(--yl-forest);
+  font-family: var(--yl-heading);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+  white-space: nowrap;
+}
+
+.brand-wordmark span {
+  color: var(--yl-gold-dark);
+}
+
+
+/* =========================================================
+   05. DESKTOP NAVIGATION
+========================================================= */
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+
+  gap: clamp(13px, 1.5vw, 24px);
+
+  margin: 0;
+  padding: 0;
+}
+
+.desktop-nav > a,
+.desktop-nav > .nav-dropdown > .nav-dropdown-trigger {
+  min-height: var(--yl-header-height);
+}
+
+.nav-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  min-height: 44px;
+  padding: 10px 0;
+
+  color: var(--yl-forest);
+
+  font-family: var(--yl-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.4;
+
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  transition: color 0.25s ease;
+}
+
+/* Elegant hover underline */
+
+.nav-link::before {
+  content: "";
+  position: absolute;
+
+  left: 0;
+  bottom: 4px;
+
+  width: 0;
+  height: 1px;
+
+  background: var(--yl-gold);
+
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--yl-gold-dark);
+}
+
+.nav-link:hover::before,
+.nav-link:focus-visible::before {
+  width: 100%;
+}
+
+
+/* =========================================================
+   06. DROPDOWN CONTAINERS
+========================================================= */
+
+.nav-dropdown {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+
+  min-height: var(--yl-header-height);
+}
+
+/*
+  IMPORTANT:
+  The HTML must contain ONE .dropdown-chevron span.
+  No additional arrow characters or pseudo-element arrows.
+*/
+
+.nav-dropdown-trigger::after,
+.nav-dropdown-trigger::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Single refined gold arrow */
+
+.dropdown-chevron {
+  display: inline-block;
+
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+
+  margin: -4px 0 0 3px;
+
+  border-right: 1.5px solid var(--yl-gold-dark);
+  border-bottom: 1.5px solid var(--yl-gold-dark);
+
+  transform: rotate(45deg);
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.nav-dropdown:hover > .nav-dropdown-trigger .dropdown-chevron,
+.nav-dropdown:focus-within > .nav-dropdown-trigger .dropdown-chevron {
+  transform: rotate(225deg);
+  border-color: var(--yl-gold);
+}
+
+
+/* =========================================================
+   07. STANDARD DROPDOWN PANEL
+========================================================= */
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 235px;
+  padding: 10px 0;
+
+  background: var(--yl-cream);
+
+  border: 1px solid var(--yl-border);
+  border-top: 2px solid var(--yl-gold);
+
+  box-shadow: var(--yl-shadow);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateY(9px);
+
+  transition:
+    opacity 0.22s ease,
+    visibility 0.22s ease,
+    transform 0.22s ease;
+
+  z-index: 3100;
+}
+
+.nav-dropdown:hover > .dropdown-menu,
+.nav-dropdown:focus-within > .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transform: translateY(0);
+}
+
+
+/* Dropdown links */
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 42px;
+
+  padding: 10px 21px;
+
+  color: var(--yl-forest);
+
+  font-family: var(--yl-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  line-height: 1.5;
+
+  white-space: normal;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    padding 0.2s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus-visible {
+  padding-left: 27px;
+
+  color: var(--yl-gold-dark);
+  background: rgba(189, 155, 98, 0.09);
+}
+
+/* =========================================================
+   08. NESTED DROPDOWNS
+========================================================= */
+
+.dropdown-submenu {
+  position: relative;
+  width: 100%;
+}
+
+.dropdown-submenu-menu {
+  position: absolute;
+  top: -10px;
+  left: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 225px;
+  padding: 10px 0;
+
+  background: var(--yl-cream);
+
+  border: 1px solid var(--yl-border);
+  border-left: 2px solid var(--yl-gold);
+
+  box-shadow: var(--yl-shadow);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateX(8px);
+
+  transition:
+    opacity 0.22s ease,
+    visibility 0.22s ease,
+    transform 0.22s ease;
+
+  z-index: 3200;
+}
+
+.dropdown-submenu:hover > .dropdown-submenu-menu,
+.dropdown-submenu:focus-within > .dropdown-submenu-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transform: translateX(0);
+}
+
+/* =========================================================
+   09. EAT / DRINK — PREMIUM MEGA DROPDOWN
+========================================================= */
+
+/*
+  Add nav-dropdown--wide to the Eat / Drink container.
+
+  The panel is centred under its navigation item.
+  Two balanced columns keep Eat and Drink organised.
+*/
+
+.nav-dropdown--wide > .dropdown-menu {
+  left: 50%;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+  width: 560px;
+  min-width: 560px;
+
+  gap: 0 32px;
+
+  padding: 27px 30px 22px;
+
+  transform: translate(-50%, 9px);
+}
+
+.nav-dropdown--wide:hover > .dropdown-menu,
+.nav-dropdown--wide:focus-within > .dropdown-menu {
+  transform: translate(-50%, 0);
+}
+
+.dropdown-column {
+  min-width: 0;
+}
+
+.dropdown-kicker {
+  display: block;
+
+  margin: 0 0 9px;
+
+  color: var(--yl-gold-dark);
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+}
+
+.dropdown-column h3 {
+  margin: 0 0 12px;
+
+  color: var(--yl-forest);
+
+  font-family: var(--yl-heading);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.dropdown-column .dropdown-item {
+  min-height: 38px;
+  padding: 9px 0;
+
+  border-bottom: 1px solid rgba(41, 60, 50, 0.08);
+}
+
+.dropdown-column .dropdown-item:hover,
+.dropdown-column .dropdown-item:focus-visible {
+  padding-left: 7px;
+  background: transparent;
+}
+
+.dropdown-footer {
+  grid-column: 1 / -1;
+
+  margin-top: 21px;
+  padding: 14px 17px;
+
+  background: rgba(255, 255, 255, 0.8);
+
+  color: var(--yl-muted);
+
+  font-family: var(--yl-heading);
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   10. MEGA MENU
+========================================================= */
+
+.mega-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+
+  width: min(900px, 90vw);
+  padding: 35px;
+
+  background: var(--yl-cream);
+
+  border: 1px solid var(--yl-border);
+  border-top: 2px solid var(--yl-gold);
+
+  box-shadow: var(--yl-shadow);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translate(-50%, 9px);
+
+  transition:
+    opacity 0.22s ease,
+    visibility 0.22s ease,
+    transform 0.22s ease;
+
+  z-index: 3100;
+}
+
+.mega-parent {
+  display: block;
+  margin-bottom: 12px;
+
+  color: var(--yl-forest);
+
+  font-family: var(--yl-heading);
+  font-size: 21px;
+  font-weight: 500;
+}
+
+
+/* =========================================================
+   11. VIP NAVIGATION BUTTON
+========================================================= */
+
+.vip-button,
+.nav-vip-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  min-height: 43px;
+  padding: 0 20px;
+
+  background: var(--yl-ink);
+
+  border: 1px solid var(--yl-gold);
+
+  color: var(--yl-gold-light);
+
+  font-family: var(--yl-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.vip-button:hover,
+.nav-vip-button:hover {
+  background: var(--yl-gold);
+  color: var(--yl-ink);
+
+  box-shadow: 0 6px 18px rgba(189, 155, 98, 0.22);
+}
+
+
+/* =========================================================
+   12. MOBILE MENU BUTTON
+========================================================= */
+
+.mobile-menu-button {
+  display: none;
+
+  width: 43px;
+  height: 43px;
+  padding: 0;
+
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+
+  border: 1px solid var(--yl-border);
+
+  color: var(--yl-forest);
+
+  font-size: 23px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.mobile-menu-button:hover {
+  border-color: var(--yl-gold);
+  color: var(--yl-gold-dark);
+  background: rgba(189, 155, 98, 0.05);
+}
+
+
+/* =========================================================
+   13. MOBILE NAVIGATION PANEL
+========================================================= */
+
+#mobileNav {
+  display: none;
+
+  width: 100%;
+
+  background: var(--yl-cream);
+
+  border-top: 1px solid var(--yl-border);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.07);
+}
+
+#mobileNav.open {
+  display: block;
+}
+
+.mobile-menu-inner {
+  width: min(92%, 650px);
+
+  max-height: calc(100vh - 75px);
+
+  margin: 0 auto;
+  padding: 15px 0 25px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.mobile-nav-link,
+.mobile-toggle,
+.mobile-submenu-toggle {
+  width: 100%;
+  min-height: 48px;
+
+  padding: 13px 3px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: transparent;
+
+  border: 0;
+  border-bottom: 1px solid var(--yl-border);
+
+  color: var(--yl-forest);
+
+  font-family: var(--yl-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  line-height: 1.5;
+  text-align: left;
+  text-transform: uppercase;
+
+  cursor: pointer;
+}
+
+.mobile-nav-link:hover,
+.mobile-toggle:hover,
+.mobile-submenu-toggle:hover {
+  color: var(--yl-gold-dark);
+}
+
+
+/* Mobile accordion arrows */
+
+.mobile-toggle::after,
+.mobile-submenu-toggle::after {
+  content: "";
+
+  display: block;
+
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+
+  margin-right: 5px;
+
+  border-right: 1.5px solid var(--yl-gold-dark);
+  border-bottom: 1.5px solid var(--yl-gold-dark);
+
+  transform: rotate(45deg);
+
+  transition: transform 0.25s ease;
+}
+
+.mobile-toggle[aria-expanded="true"]::after,
+.mobile-submenu-toggle[aria-expanded="true"]::after {
+  transform: rotate(225deg);
+}
+
+
+/* Mobile submenu content */
+
+.mobile-submenu-content,
+.mobile-simple-submenu {
+  display: none;
+
+  padding: 7px 0 12px 17px;
+}
+
+.mobile-submenu-content.open,
+.mobile-simple-submenu.open,
+.mobile-submenu.open > .mobile-submenu-content,
+.mobile-submenu.open > .mobile-simple-submenu {
+  display: block;
+}
+
+.mobile-submenu {
+  border-bottom: 1px solid var(--yl-border);
+}
+
+.mobile-submenu-toggle {
+  padding-left: 12px;
+  border-bottom: 0;
+  font-weight: 600;
+}
+
+.mobile-submenu-content a,
+.mobile-simple-submenu a {
+  display: block;
+
+  padding: 10px 5px;
+
+  color: var(--yl-text);
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+
+  transition:
+    color 0.2s ease,
+    padding 0.2s ease;
+}
+
+.mobile-submenu-content a:hover,
+.mobile-simple-submenu a:hover {
+  padding-left: 10px;
+  color: var(--yl-gold-dark);
+}
+
+
+
+/* ==========================================
+   PREMIUM VIP DISCOVER — DESKTOP + MOBILE
+========================================== */
+
+.vip-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 220px !important;
+  max-width: 100% !important;
+  min-height: 52px !important;
+
+  padding: 14px 22px !important;
+  box-sizing: border-box !important;
+
+  background: linear-gradient(
+    135deg,
+    #171713 0%,
+    #29251e 50%,
+    #171713 100%
+  ) !important;
+
+  border: 1px solid #c5a46d !important;
+  border-radius: 3px !important;
+
+  color: #ead5a9 !important;
+  -webkit-text-fill-color: #ead5a9 !important;
+
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 2px !important;
+  line-height: 1.4 !important;
+
+  text-align: center !important;
+  text-decoration: none !important;
+  text-transform: uppercase !important;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+
+  box-shadow: 0 7px 20px rgba(0,0,0,0.18);
+
+  transition: all 0.35s ease !important;
+}
+
+/* PREMIUM HOVER */
+
+.vip-button:hover {
+  background: linear-gradient(
+    135deg,
+    #ead5a9,
+    #c5a46d,
+    #a9844d
+  ) !important;
+
+  color: #171713 !important;
+  -webkit-text-fill-color: #171713 !important;
+
+  border-color: #ead5a9 !important;
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 12px 28px rgba(155,121,72,0.3);
+}
+
+/* ==========================================
+   DESKTOP VIP
+========================================== */
+
+.desktop-vip {
+  width: 220px !important;
+}
+
+/* ==========================================
+   MOBILE VIP
+========================================== */
+
+#mobileNav .mobile-vip {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: calc(100% - 48px) !important;
+  max-width: 290px !important;
+
+  height: 52px !important;
+  min-height: 52px !important;
+
+  margin: 24px auto 28px !important;
+  padding: 0 18px !important;
+
+  box-sizing: border-box !important;
+
+  background: linear-gradient(
+    135deg,
+    #171713,
+    #29251e,
+    #171713
+  ) !important;
+
+  border: 1px solid #c5a46d !important;
+  border-radius: 3px !important;
+
+  color: #ead5a9 !important;
+  -webkit-text-fill-color: #ead5a9 !important;
+
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 2px !important;
+
+  text-align: center !important;
+  text-decoration: none !important;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.16);
+
+  transition: all 0.35s ease !important;
+}
+
+/* MOBILE VIP HOVER */
+
+#mobileNav .mobile-vip:hover {
+  background: linear-gradient(
+    135deg,
+    #ead5a9,
+    #c5a46d,
+    #a9844d
+  ) !important;
+
+  color: #171713 !important;
+  -webkit-text-fill-color: #171713 !important;
+
+  border-color: #ead5a9 !important;
+  transform: translateY(-3px);
+}
+
+/* ==========================================
+   KEEP DESKTOP VIP OUT OF MOBILE HEADER
+========================================== */
+
+@media (max-width: 768px) {
+  .desktop-vip {
+    display: none !important;
+  }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+  #mobileNav .mobile-vip {
+    width: calc(100% - 48px) !important;
+    max-width: 270px !important;
+    height: 50px !important;
+    min-height: 50px !important;
+    font-size: 11px !important;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .vip-button {
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   14. SOCIAL APP DOCK — FIXED BOTTOM LEFT
+========================================================= */
+
+.chef-app-dock {
+  --dock-ink: var(--yl-ink, var(--ink, #171715));
+  --dock-gold-light: var(--yl-gold-light, var(--gold-light, #dfc79b));
+
+  position: fixed;
+  left: 24px;
+  bottom: 22px;
+  top: auto;
+  right: auto;
+  z-index: 2500;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+
+  max-width: calc(100vw - 48px);
+  padding: 9px 13px;
+
+  background: transparent;
+  border: 1px solid rgba(189, 155, 98, 0.42);
+  border-radius: 999px;
+  box-shadow:
+    0 10px 28px rgba(23, 23, 21, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.chef-app {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chef-app-icon {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  border-radius: 13px; /* Squircle app-icon silhouette */
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+
+  box-shadow:
+    0 5px 12px rgba(0, 0, 0, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+
+/* Subtle glossy top sheen */
+.chef-app-icon::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 52% 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.chef-app-icon svg,
+.chef-app-icon i {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 22px;
+  height: 22px;
+  font-size: 22px;
+  fill: currentColor;
+}
+
+/* Dock magnification hover */
+.chef-app:hover .chef-app-icon,
+.chef-app:focus-visible .chef-app-icon {
+  transform: translateY(-7px) scale(1.1);
+  box-shadow:
+    0 12px 22px rgba(0, 0, 0, 0.26),
+    inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+/* Official-style app surfaces */
+.chef-app.whatsapp .chef-app-icon {
+  background: linear-gradient(160deg, #43e67c 0%, #1da851 100%);
+}
+
+.chef-app.instagram .chef-app-icon {
+  background: radial-gradient(
+    circle at 30% 107%,
+    #fdf497 0%,
+    #fdf497 5%,
+    #fd5949 45%,
+    #d6249f 60%,
+    #285aeb 90%
+  );
+}
+
+.chef-app.facebook .chef-app-icon {
+  background: linear-gradient(160deg, #3b8cff 0%, #0866ff 100%);
+}
+
+.chef-app.youtube .chef-app-icon {
+  background: linear-gradient(160deg, #ff334b 0%, #cc001f 100%);
+}
+
+.chef-app.tiktok .chef-app-icon {
+  background: linear-gradient(160deg, #252528 0%, #09090b 100%);
+}
+
+.chef-app.linkedin .chef-app-icon {
+  background: linear-gradient(160deg, #1d83d4 0%, #0a66c2 100%);
+}
+
+.chef-app.twitter .chef-app-icon,
+.chef-app.x .chef-app-icon {
+  background: linear-gradient(160deg, #2b2b2b 0%, #0d0d0d 100%);
+}
+
+/* Tooltip */
+.chef-app-name {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 14px);
+
+  padding: 6px 11px;
+  background: var(--dock-ink);
+  border: 1px solid rgba(189, 155, 98, 0.55);
+  border-radius: 6px;
+
+  color: var(--dock-gold-light);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 6px);
+
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease,
+    transform 0.2s ease;
+}
+
+.chef-app-name::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--dock-ink);
+  border-right: 1px solid rgba(189, 155, 98, 0.55);
+  border-bottom: 1px solid rgba(189, 155, 98, 0.55);
+  transform: translate(-50%, -4px) rotate(45deg);
+}
+
+.chef-app:hover .chef-app-name,
+.chef-app:focus-within .chef-app-name {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 640px) {
+  .chef-app-dock {
+    left: 12px;
+    bottom: 14px;
+    gap: 7px;
+    padding: 7px 10px;
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .chef-app-dock::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chef-app-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+
+  .chef-app-icon svg,
+  .chef-app-icon i {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
+
+  .chef-app-name {
+    display: none;
+  }
+}
+.chef-app.email .chef-app-icon {
+  background: #c62828;
+  color: #ffffff;
+}
+
+.chef-app.email:hover .chef-app-icon {
+  background: #a51f1f;
+}
+/* =========================================================
+   15. SHARED FOOTER
+========================================================= */
+
+.chef-footer {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 85px 6% 25px;
+
+  background: var(--yl-cream);
+
+  color: var(--yl-text);
+
+  border-top: 1px solid var(--yl-border);
+}
+
+.chef-footer::before {
+  content: "";
+
+  position: absolute;
+
+  top: -170px;
+  right: -120px;
+
+  width: 390px;
+  height: 390px;
+
+  background: radial-gradient(
+    circle,
+    rgba(189, 155, 98, 0.13),
+    transparent 70%
+  );
+
+  pointer-events: none;
+}
+
+.chef-footer-inner {
+  position: relative;
+  z-index: 1;
+
+  width: min(100%, 1350px);
+
+  margin: 0 auto;
+}
+
+.chef-footer-main {
+  display: grid;
+
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+
+  gap: 48px;
+
+  padding-bottom: 50px;
+}
+
+
+/* Footer brand */
+
+.chef-footer-brand {
+  max-width: 310px;
+}
+
+.chef-footer-logo {
+  display: inline-block;
+
+  margin-bottom: 18px;
+
+  color: var(--yl-forest);
+
+  font-family: var(--yl-heading);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+}
+
+.chef-footer-logo span {
+  color: var(--yl-gold-dark);
+}
+
+
+/* Footer text */
+
+.chef-footer p {
+  color: var(--yl-muted);
+
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.chef-footer h4 {
+  margin: 0 0 21px;
+
+  color: var(--yl-gold-dark);
+
+  font-family: var(--yl-heading);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+
+/* Footer columns */
+
+.chef-footer-column a {
+  display: block;
+
+  width: fit-content;
+
+  margin-bottom: 13px;
+
+  color: var(--yl-text);
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  transition: color 0.2s ease;
+}
+
+.chef-footer-column a:hover {
+  color: var(--yl-gold-dark);
+  text-decoration: underline;
+  text-decoration-color: var(--yl-gold-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+
+/* Footer social links */
+
+.chef-footer-social {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+.chef-footer-social a {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(41, 60, 50, 0.2);
+  border-radius: 50%;
+
+  color: var(--yl-forest);
+
+  font-size: 13px;
+
+  transition: all 0.25s ease;
+}
+
+.chef-footer-social a:hover {
+  background: var(--yl-forest);
+
+  border-color: var(--yl-forest);
+
+  color: var(--yl-white);
+
+  transform: translateY(-3px);
+}
+
+
+/* Footer quotation */
+
+.chef-footer-quote {
+  max-width: 700px;
+
+  margin: 0 auto;
+  padding: 28px 20px;
+
+  color: var(--yl-forest);
+
+  font-family: var(--yl-heading);
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.7;
+
+  text-align: center;
+}
+
+.chef-footer-signature {
+  display: block;
+
+  margin-top: 13px;
+
+  color: var(--yl-gold-dark);
+
+  font-family: var(--yl-body);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+}
+
+
+/* Footer bottom row */
+
+.chef-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding-top: 23px;
+
+  border-top: 1px solid var(--yl-border);
+}
+
+.chef-footer-bottom p {
+  margin: 0;
+  font-size: 11px;
+}
+
+.chef-footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 20px;
+}
+
+.chef-footer-legal a {
+  color: var(--yl-muted);
+
+  font-size: 11px;
+
+  transition: color 0.2s ease;
+}
+
+.chef-footer-legal a:hover {
+  color: var(--yl-gold-dark);
+}
+
+
+/* =========================================================
+   16. RESPONSIVE — DESKTOP
+========================================================= */
+
+@media (max-width: 1250px) {
+
+  .navbar-container {
+    width: calc(100% - 44px);
+    gap: 19px;
+  }
+
+  .desktop-nav {
+    gap: 12px;
+  }
+
+  .nav-link {
+    font-size: 9px;
+    letter-spacing: 0.75px;
+  }
+
+  .brand-wordmark {
+    font-size: 25px;
+  }
+
+  .vip-button,
+  .nav-vip-button {
+    padding: 0 13px;
+    font-size: 9px;
+  }
+
+}
+
+
+/* =========================================================
+   17. RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
+
+  :root {
+    --yl-header-height: 74px;
+  }
+
+  .navbar-container {
+    width: calc(100% - 42px);
+    min-height: 74px;
+  }
+
+  .desktop-nav,
+  #navbar .vip-button,
+  #navbar .nav-vip-button {
+    display: none;
+  }
+
+  .mobile-menu-button {
+    display: inline-flex;
+  }
+
+  .brand-wordmark {
+    font-size: 25px;
+  }
+
+  .brand-logo img {
+    max-width: 165px;
+    max-height: 49px;
+  }
+
+  .chef-footer {
+    padding-top: 65px;
+  }
+
+  .chef-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 38px 28px;
+  }
+
+}
+
+
+/* =========================================================
+   18. RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 640px) {
+
+  .navbar-container {
+    width: calc(100% - 34px);
+    min-height: 68px;
+  }
+
+  .brand-wordmark {
+    font-size: 22px;
+  }
+
+  .brand-logo img {
+    max-width: 145px;
+    max-height: 45px;
+  }
+
+  .mobile-menu-button {
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+  }
+
+  .mobile-menu-inner {
+    width: calc(100% - 40px);
+  }
+
+  /* Mobile social app dock */
+
+  .chef-app-dock {
+    left: 12px;
+    bottom: 12px;
+
+    gap: 7px;
+    padding: 7px 9px;
+
+    max-width: calc(100vw - 24px);
+  }
+
+  .chef-app-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .chef-app-icon svg,
+  .chef-app-icon i {
+    width: 17px;
+    height: 17px;
+    font-size: 17px;
+  }
+
+  /* Footer */
+
+  .chef-footer {
+    padding: 55px 7% 22px;
+  }
+
+  .chef-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 20px;
+  }
+
+  .chef-footer-brand {
+    grid-column: 1 / -1;
+    max-width: 100%;
+  }
+
+  .chef-footer-quote {
+    padding: 25px 5px;
+    font-size: 18px;
+  }
+
+  .chef-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+  }
+
+}
+
+
+/* =========================================================
+   19. RESPONSIVE — SMALL PHONES
+========================================================= */
+
+@media (max-width: 390px) {
+
+  .brand-wordmark {
+    font-size: 20px;
+  }
+
+  .brand-logo img {
+    max-width: 125px;
+  }
+
+  .chef-app-dock {
+    left: 8px;
+    bottom: 10px;
+
+    gap: 5px;
+    padding: 6px 7px;
+  }
+
+  .chef-app-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .chef-app-icon svg,
+  .chef-app-icon i {
+    width: 15px;
+    height: 15px;
+    font-size: 15px;
+  }
+
+  .chef-footer-main {
+    grid-template-columns: 1fr;
+  }
+
+  .chef-footer-brand {
+    grid-column: auto;
+  }
+
+  .chef-footer-legal {
+    gap: 12px;
+  }
+
+}
+
+
+/* =========================================================
+   20. ACCESSIBILITY
+========================================================= */
+
+#navbar a:focus-visible,
+#navbar button:focus-visible,
+#mobileNav a:focus-visible,
+#mobileNav button:focus-visible,
+.chef-footer a:focus-visible,
+.chef-app-dock a:focus-visible {
+  outline: 2px solid var(--yl-gold-dark);
+  outline-offset: 4px;
+}
+
+
+/* =========================================================
+   21. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #navbar *,
+  #mobileNav *,
+  .chef-footer *,
+  .chef-app-dock * {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}
+
+/* EAT / DRINK MENU — CORRECT COLUMN LAYOUT */
+.nav-dropdown--wide > .dropdown-menu {
+  align-items: stretch;
+}
+
+.nav-dropdown--wide .dropdown-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nav-dropdown--wide .dropdown-column h3 {
+  margin: 0 0 10px;
+  color: var(--yl-forest);
+  font-family: var(--yl-heading);
+  font-size: 25px;
+  font-weight: 500;
+}
+
+/* MOBILE VIP BUTTON */
+.mobile-vip .vip-button {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+}
+
+/* MOBILE MENU INNER WRAPPER */
+#mobileNav {
+  display: none;
+}
+
+#mobileNav.open {
+  display: block;
+}
+
+/* Avoid nested menu overflow */
+.dropdown-submenu-menu {
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+
+/* =========================================
+   FIXED PAGE INDICATOR — LUXURY PILL
+========================================= */
+
+.yl-page-indicator {
+  --pi-forest: var(--yl-forest, var(--forest, #293C32));
+  --pi-cream: var(--yl-cream, var(--cream, #F7F5EF));
+  --pi-gold: var(--yl-gold, var(--gold, #bd9b62));
+  --pi-gold-dark: var(--yl-gold-dark, var(--gold-dark, #9b7948));
+  --pi-body: var(--yl-body, var(--font-body, "DM Sans", sans-serif));
+
+  position: fixed;
+  top: calc(var(--nav-height, 88px) + 14px);
+  left: 24px;
+  z-index: 950;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  width: fit-content;
+  max-width: calc(100vw - 48px);
+  padding: 6px 16px 6px 7px;
+
+  background: oklch(84.163% 0.14837 82.795 / 0.88);
+  border: 1px solid rgba(189, 155, 98, 0.42);
+  border-radius: 999px;
+  box-shadow:
+    0 8px 24px rgba(23, 23, 21, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-sizing: border-box;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.yl-page-indicator:hover {
+  transform: translateY(-1px);
+  border-color: rgba(189, 155, 98, 0.68);
+  box-shadow:
+    0 12px 28px rgba(23, 23, 21, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.yl-page-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(145deg, #293C32 0%, #1b2720 100%);
+  border: 1px solid rgba(223, 199, 155, 0.45);
+  border-radius: 50%;
+
+  color: #dfc79b;
+  font-size: 13px;
+  line-height: 1;
+
+  box-shadow: 0 3px 8px rgba(23, 23, 21, 0.18);
+}
+
+.yl-page-icon svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.yl-page-name {
+  color: var(--pi-forest);
+  font-family: var(--pi-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Optional subtle divider dot after icon feel */
+.yl-page-name::after {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-left: 10px;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: var(--pi-gold);
+  opacity: 0.85;
+}
+
+/* Tablet */
+@media (max-width: 980px) {
+  .yl-page-indicator {
+    top: calc(var(--nav-height, 78px) + 12px);
+    left: 18px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .yl-page-indicator {
+    top: calc(var(--nav-height, 72px) + 10px);
+    left: 14px;
+    gap: 8px;
+    padding: 5px 13px 5px 6px;
+    max-width: calc(100vw - 28px);
+  }
+
+  .yl-page-icon {
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+  }
+
+  .yl-page-icon svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .yl-page-name {
+    font-size: 9px;
+    letter-spacing: 1.6px;
+  }
+
+  .yl-page-name::after {
+    margin-left: 8px;
+  }
+}

@@ -1,0 +1,1008 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>The Yum List | Travel, Eat, Stay & Discover</title>
+  <meta name="description" content="Discover exceptional destinations, beautiful stays, remarkable food, drinks and inspiring wellness experiences with The Yum List.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#293C32',
+            olive: '#899581',
+            cream: '#F7F5EF',
+            sand: '#EAE5D9',
+            gold: '#B69A68'
+          },
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            display: ['Playfair Display', 'serif'],
+            script: ['Allura', 'cursive']
+          }
+        }
+      }
+    };
+  </script>
+    <!-- =====================================================
+         CUSTOM CSS
+    ===================================================== -->
+
+<link rel="stylesheet" href="../CSS/our chefs.css">
+<link rel="stylesheet" href="../CSS/shared.css">
+<link rel="stylesheet" href="../CSS/Home.css">
+</head>
+
+<body>
+
+
+<!-- MAIN NAVIGATION -->
+<nav id="navbar" aria-label="Main navigation">
+  <div class="navbar-container">
+
+<!-- LOGO -->
+<a href="index.html" class="brand-logo" aria-label="The Yum List home">
+  <img
+    src="../IMAGES/Backgrounds/logo1.png"
+    alt="The Yum List"
+    class="brand-logo-image"
+  >
+</a>
+
+    <!-- DESKTOP NAVIGATION -->
+    <div class="desktop-nav">
+
+      <a href="Home.html" class="nav-link">Home</a>
+
+      <!-- ABOUT -->
+      <div class="nav-dropdown">
+        <a class="nav-link nav-dropdown-trigger">
+          About Us <span class="dropdown-chevron" aria-hidden="true"></span>
+        </a>
+
+        <div class="dropdown-menu">
+          <a href="our team.html" class="dropdown-item">Our Team</a>
+          <a href="our chefs.html" class="dropdown-item">Our Chefs</a>
+          <a href="our-experience.html" class="dropdown-item">Our Experience</a>
+          <a href="our-contributors.html" class="dropdown-item">Our Contributors</a>
+          <a href="our-story.html" class="dropdown-item">Our Story</a>
+        </div>
+      </div>
+
+      <!-- STAY -->
+      <div class="nav-dropdown">
+        <a class="nav-link nav-dropdown-trigger">
+          Stay <span class="dropdown-chevron" aria-hidden="true"></span>
+        </a>
+
+        <div class="dropdown-menu">
+          <a style="color: #c62828; display: inline-block; margin-left: 12px;">
+          All Stay
+ </a>
+          <a href="kl-hotels.html" class="dropdown-item">KL Hotels</a>
+          <a href="boutique-hotel.html" class="dropdown-item">Boutique Hotels</a>
+          <a href="hotel.html" class="dropdown-item">Hotels</a>
+          <a href="resort.html" class="dropdown-item">Resorts</a>
+          <a href="villa.html" class="dropdown-item">Villas</a>
+        </div>
+      </div>
+
+      <!-- EAT / DRINK -->
+      <div class="nav-dropdown nav-dropdown--wide">
+        <a class="nav-link nav-dropdown-trigger">
+          Eat / Drink <span class="dropdown-chevron" aria-hidden="true"></span>
+        </a>
+
+        <div class="dropdown-menu">
+
+          <div class="dropdown-column">
+            <span class="dropdown-kicker">Explore the</span>
+            <h3>Eat.</h3>
+
+            <a style="color: #c62828; display: inline-block; margin-left: 12px;">
+              All Food & Dining
+            </a>
+            <a href="restaurants.html" class="dropdown-item">Restaurants</a>
+            <a href="fine-dining.html" class="dropdown-item">Fine Dining</a>
+            <a href="cafes.html" class="dropdown-item">Cafés & Brunch</a>
+            <a href="food-reviews.html" class="dropdown-item">Food Reviews</a>
+          </div>
+
+          <div class="dropdown-column">
+            <span class="dropdown-kicker">Explore the</span>
+            <h3>Drink.</h3>
+
+            <a style="color: #c62828; display: inline-block; margin-left: 12px;">
+              All Drinks
+            </a>
+            <a href="bars.html" class="dropdown-item">Bars & Lounges</a>
+            <a href="cocktails.html" class="dropdown-item">Cocktails</a>
+            <a href="wine.html" class="dropdown-item">Wine</a>
+            <a href="beverages.html" class="dropdown-item">Beverages</a>
+          </div>
+
+          <div class="dropdown-footer">
+            Discover exceptional food, drinks and experiences.
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TRAVEL -->
+      <div class="nav-dropdown">
+        <a class="nav-link nav-dropdown-trigger">
+          Travel <span class="dropdown-chevron" aria-hidden="true"></span>
+        </a>
+
+        <div class="dropdown-menu">
+
+          <a href="travel-africa.html" class="dropdown-item">Africa</a>
+
+          <div class="dropdown-submenu">
+            <a class="dropdown-item">
+              Asia <span aria-hidden="true">›</span>
+            </a>
+            <div class="dropdown-submenu-menu">
+              <a style="color: #c62828; display: inline-block; margin-left: 12px;">
+                All Asia
+              </a>
+              <a href="travel-east-asia.html" class="dropdown-item">East Asia</a>
+              <a href="travel-south-asia.html" class="dropdown-item">South Asia</a>
+              <a href="travel-southeast-asia.html" class="dropdown-item">Southeast Asia</a>
+              <a href="travel-central-asia.html" class="dropdown-item">Central Asia</a>
+            </div>
+          </div>
+
+          <div class="dropdown-submenu">
+            <a class="dropdown-item">
+              Europe <span aria-hidden="true">›</span>
+            </a>
+            <div class="dropdown-submenu-menu">
+              <a style="color: #c62828; display: inline-block; margin-left: 12px;">
+                All Europe
+              </a>
+              <a href="travel-western-europe.html" class="dropdown-item">Western Europe</a>
+              <a href="travel-eastern-europe.html" class="dropdown-item">Eastern Europe</a>
+              <a href="travel-northern-europe.html" class="dropdown-item">Northern Europe</a>
+              <a href="travel-southern-europe.html" class="dropdown-item">Southern Europe</a>
+            </div>
+          </div>
+
+          <div class="dropdown-submenu">
+            <a class="dropdown-item">
+              Middle East <span aria-hidden="true">›</span>
+            </a>
+            <div class="dropdown-submenu-menu">
+              <a style="color: #c62828; display: inline-block; margin-left: 12px;">
+                All Middle East
+              </a>
+              <a href="travel-uae.html" class="dropdown-item">United Arab Emirates</a>
+              <a href="travel-qatar.html" class="dropdown-item">Qatar</a>
+              <a href="travel-saudi-arabia.html" class="dropdown-item">Saudi Arabia</a>
+              <a href="travel-jordan.html" class="dropdown-item">Jordan</a>
+              <a href="travel-oman.html" class="dropdown-item">Oman</a>
+            </div>
+          </div>
+
+          <div class="dropdown-submenu">
+            <a class="dropdown-item">
+              Oceania <span aria-hidden="true">›</span>
+            </a>
+            <div class="dropdown-submenu-menu">
+              <a style="color: #c62828; display: inline-block; margin-left: 12px;">
+                All Oceania
+              </a>
+              <a href="travel-australia.html" class="dropdown-item">Australia</a>
+              <a href="travel-new-zealand.html" class="dropdown-item">New Zealand</a>
+              <a href="travel-fiji.html" class="dropdown-item">Fiji</a>
+            </div>
+          </div>
+
+          <a href="travel-south-america.html" class="dropdown-item">South America</a>
+          <a href="travel-north-america.html" class="dropdown-item">North America</a>
+
+        </div>
+      </div>
+
+      <a href="interview.html" class="nav-link">Interview</a>
+      <a href="spa-wellness.html" class="nav-link">Spa & Wellness</a>
+      <a href="opinion.html" class="nav-link">Opinion</a>
+
+    </div>
+
+    <!-- VIP -->
+    <a href="GET VIP PERKS.html" class="vip-button desktop-vip">
+      ✦ YumList in Touch ↗
+    </a>
+
+    <!-- MOBILE MENU BUTTON -->
+    <button
+      id="mobileMenuButton"
+      class="mobile-menu-button"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mobileNav">
+      ☰
+    </button>
+
+  </div>
+
+  <!-- MOBILE NAVIGATION -->
+  <div id="mobileNav" aria-label="Mobile navigation">
+    <div class="mobile-menu-inner">
+
+      <a href="Home.html" class="mobile-nav-link">Home</a>
+
+      <button class="mobile-nav-link mobile-toggle"
+        type="button" aria-expanded="false" aria-controls="mobileAbout">
+        About Us
+      </button>
+      <div id="mobileAbout" class="mobile-simple-submenu">
+        <a href="our team.html">Our Team</a>
+        <a href="our chefs.html">Our Chefs</a>
+        <a href="our-experience.html">Our Experience</a>
+        <a href="our-contributors.html">Our Contributors</a>
+        <a href="our-story.html">Our Story</a>
+      </div>
+
+      <button class="mobile-nav-link mobile-toggle"
+        type="button" aria-expanded="false" aria-controls="mobileStay">
+        Stay
+      </button>
+      <div id="mobileStay" class="mobile-simple-submenu">
+        <a href="travel-stay.html" style="color: #c62828; display: inline-block; margin-left: 12px;">
+          All Stay
+        </a>
+        <a href="kl-hotels.html">KL Hotels</a>
+        <a href="boutique-hotel.html">Boutique Hotels</a>
+        <a href="hotel.html">Hotels</a>
+        <a href="resort.html">Resorts</a>
+        <a href="villa.html">Villas</a>
+      </div>
+
+      <button class="mobile-nav-link mobile-toggle"
+        type="button" aria-expanded="false" aria-controls="mobileEat">
+        Eat / Drink
+      </button>
+      <div id="mobileEat" class="mobile-simple-submenu">
+        <a style="color: #c62828; display: inline-block; margin-left: 12px;">
+          All Food & Dining
+        </a>
+        <a href="restaurants.html">Restaurants</a>
+        <a href="fine-dining.html">Fine Dining</a>
+        <a href="cafes.html">Cafés & Brunch</a>
+        <a href="food-reviews.html">Food Reviews</a>
+        <a style="color: #c62828; display: inline-block; margin-left: 12px;">
+          All Drinks
+        </a>
+        <a href="bars.html">Bars & Lounges</a>
+        <a href="cocktails.html">Cocktails</a>
+        <a href="wine.html">Wine</a>
+        <a href="beverages.html">Beverages</a>
+      </div>
+
+      <button class="mobile-nav-link mobile-toggle"
+        type="button" aria-expanded="false" aria-controls="mobileTravel">
+        Travel
+      </button>
+      <div id="mobileTravel" class="mobile-simple-submenu">
+        <a href="travel-africa.html">Africa</a>
+        <a href="travel-asia.html">Asia</a>
+        <a href="travel-east-asia.html">East Asia</a>
+        <a href="travel-south-asia.html">South Asia</a>
+        <a href="travel-southeast-asia.html">Southeast Asia</a>
+        <a href="travel-central-asia.html">Central Asia</a>
+        <a href="travel-europe.html">Europe</a>
+        <a href="travel-western-europe.html">Western Europe</a>
+        <a href="travel-eastern-europe.html">Eastern Europe</a>
+        <a href="travel-northern-europe.html">Northern Europe</a>
+        <a href="travel-southern-europe.html">Southern Europe</a>
+        <a href="travel-middle-east.html">Middle East</a>
+        <a href="travel-uae.html">United Arab Emirates</a>
+        <a href="travel-qatar.html">Qatar</a>
+        <a href="travel-saudi-arabia.html">Saudi Arabia</a>
+        <a href="travel-jordan.html">Jordan</a>
+        <a href="travel-oman.html">Oman</a>
+        <a href="travel-oceania.html">Oceania</a>
+        <a href="travel-australia.html">Australia</a>
+        <a href="travel-new-zealand.html">New Zealand</a>
+        <a href="travel-fiji.html">Fiji</a>
+        <a href="travel-south-america.html">South America</a>
+        <a href="travel-north-america.html">North America</a>
+      </div>
+
+      <a href="interview.html" class="mobile-nav-link">Interview</a>
+      <a href="spa-wellness.html" class="mobile-nav-link">Spa & Wellness</a>
+      <a href="opinion.html" class="mobile-nav-link">Opinion</a>
+      <a href="advertise.html" class="mobile-nav-link">Advertise With Us</a>
+
+<a href="GET VIP PERKS.html" class="vip-button mobile-vip">
+  ✦ YumList in Touch ↗
+</a>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<!-- CURRENT PAGE INDICATOR -->
+<div class="yl-page-indicator" data-page-name="Chefs" data-page-icon="♨">
+  <span class="yl-page-icon">♨</span>
+  <span class="yl-page-name">Chefs</span>
+</div>
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="yum-chefs-hero" id="yumChefsHero">
+
+  <!-- SLIDING CHEF TRACK -->
+  <div class="yum-chef-track">
+
+    <!-- CHEF 01 -->
+    <article class="yum-chef-slide active">
+      <img src="..//IMAGES/Backgrounds/5.png" alt="Professional chef portrait">
+      <div class="yum-chef-shade"></div>
+      <div class="yum-chef-story">
+        <p class="yum-chefs-eyebrow">THE YUM LIST · CHEF STORIES</p>
+        <span class="yum-chef-number">01 / 10</span>
+        <div class="yum-chefs-line"></div>
+        <p class="yum-chef-category">Bernard Garth Hartzenberg</p>
+        <h1>Where passion<br>becomes <em>art.</em></h1>
+        <h2>Chef Alexandre Moreau</h2>
+        <p class="yum-chef-description">
+          Inspired by the timeless traditions of French gastronomy,
+          Alexandre brings creativity and precision to every plate.
+          His philosophy is simple: respect the ingredients,
+          honour the craft and make every meal memorable.
+        </p>
+        <a href="Chef Bernard.html" class="yum-chefs-button">More about Bernard <span>↗</span></a>
+      </div>
+    </article>
+
+    <!-- CHEF 02 -->
+    <article class="yum-chef-slide">
+      <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?auto=format&fit=crop&w=2000&q=90" alt="Chef working in a kitchen">
+      <div class="yum-chef-shade"></div>
+      <div class="yum-chef-story">
+        <p class="yum-chefs-eyebrow">THE YUM LIST · CHEF STORIES</p>
+        <span class="yum-chef-number">02 / 10</span>
+        <div class="yum-chefs-line"></div>
+        <p class="yum-chef-category">ASIAN GASTRONOMY · JAPAN</p>
+        <h1>Tradition meets<br><em>imagination.</em></h1>
+        <h2>Chef Haruto Tanaka</h2>
+        <p class="yum-chef-description">
+          Rooted in Japanese culinary traditions, Haruto celebrates
+          balance, seasonality and thoughtful presentation.
+          His cooking reflects a deep appreciation for ingredients
+          and the beauty of simplicity.
+        </p>
+        <a href="#chefs" class="yum-chefs-button">DISCOVER THE CHEFS <span>↗</span></a>
+      </div>
+    </article>
+
+    <!-- CHEF 03 -->
+    <article class="yum-chef-slide">
+      <img src="https://images.unsplash.com/photo-1574966739987-65e38d4c7f99?auto=format&fit=crop&w=2000&q=90" alt="Chef in a professional kitchen">
+      <div class="yum-chef-shade"></div>
+      <div class="yum-chef-story">
+        <p class="yum-chefs-eyebrow">THE YUM LIST · CHEF STORIES</p>
+        <span class="yum-chef-number">03 / 10</span>
+        <div class="yum-chefs-line"></div>
+        <p class="yum-chef-category">MODERN GASTRONOMY · SPAIN</p>
+        <h1>Creating beyond<br><em>the ordinary.</em></h1>
+        <h2>Chef Isabella Reyes</h2>
+        <p class="yum-chef-description">
+          Isabella explores the meeting point between heritage
+          and innovation. Her creative approach transforms familiar
+          flavours into contemporary culinary experiences.
+        </p>
+        <a href="#chefs" class="yum-chefs-button">DISCOVER THE CHEFS <span>↗</span></a>
+      </div>
+    </article>
+
+    <!-- CHEF 04 -->
+    <article class="yum-chef-slide">
+      <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=2000&q=90" alt="Chef preparing fine dining">
+      <div class="yum-chef-shade"></div>
+      <div class="yum-chef-story">
+        <p class="yum-chefs-eyebrow">THE YUM LIST · CHEF STORIES</p>
+        <span class="yum-chef-number">04 / 10</span>
+        <div class="yum-chefs-line"></div>
+        <p class="yum-chef-category">ITALIAN CUISINE · ITALY</p>
+        <h1>A heritage of<br><em>flavour.</em></h1>
+        <h2>Chef Lorenzo Romano</h2>
+        <p class="yum-chef-description">
+          Lorenzo finds inspiration in the rich culinary heritage
+          of Italy. Through seasonal ingredients and traditional
+          techniques, he creates food that celebrates family,
+          culture and the joy of sharing.
+        </p>
+        <a href="our chefs.html" class="yum-chefs-button">DISCOVER THE CHEFS <span>↗</span></a>
+      </div>
+    </article>
+
+    <!-- CHEF 05 -->
+    <article class="yum-chef-slide">
+      <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=2000&q=90" alt="Chef in a restaurant kitchen">
+      <div class="yum-chef-shade"></div>
+      <div class="yum-chef-story">
+        <p class="yum-chefs-eyebrow">THE YUM LIST · CHEF STORIES</p>
+        <span class="yum-chef-number">05 / 10</span>
+        <div class="yum-chefs-line"></div>
+        <p class="yum-chef-category">CONTEMPORARY CUISINE · UK</p>
+        <h1>Inspired by<br><em>possibility.</em></h1>
+        <h2>Chef Olivia Bennett</h2>
+        <p class="yum-chef-description">
+          Olivia approaches the kitchen as a space for discovery.
+          Her style brings together modern techniques, thoughtful
+          sourcing and a passion for memorable hospitality.
+        </p>
+        <a href="our chefs.html" class="yum-chefs-button">DISCOVER THE CHEFS <span>↗</span></a>
+      </div>
+    </article>
+
+    <!-- CHEF 06 -->
+    <article class="yum-chef-slide">
+      <img src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?auto=format&fit=crop&w=2000&q=90" alt="Chef preparing a dish">
+      <div class="yum-chef-shade"></div>
+      <div class="yum-chef-story">
+        <p class="yum-chefs-eyebrow">THE YUM LIST · CHEF STORIES</p>
+        <span class="yum-chef-number">06 / 10</span>
+        <div class="yum-chefs-line"></div>
+        <p class="yum-chef-category">AFRICAN CUISINE · AFRICA</p>
+        <h1>Rooted in culture.<br><em>Made with soul.</em></h1>
+        <h2>Chef Amara Ndlovu</h2>
+        <p class="yum-chef-description">
+          Inspired by the diversity of African food traditions,
+          Amara celebrates local ingredients, bold flavours
+          and the stories that connect food, identity and community.
+        </p>
+        <a href="our chefs.html" class="yum-chefs-button">DISCOVER THE CHEFS <span>↗</span></a>
+      </div>
+    </article>
+
+    <!-- CHEF 07 -->
+    <article class="yum-chef-slide">
+      <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=2000&q=90" alt="Restaurant chef and culinary team">
+      <div class="yum-chef-shade"></div>
+      <div class="yum-chef-story">
+        <p class="yum-chefs-eyebrow">THE YUM LIST · CHEF STORIES</p>
+        <span class="yum-chef-number">07 / 10</span>
+        <div class="yum-chefs-line"></div>
+        <p class="yum-chef-category">MEDITERRANEAN CUISINE · GREECE</p>
+        <h1>The beauty of<br><em>simplicity.</em></h1>
+        <h2>Chef Nikos Andreas</h2>
+        <p class="yum-chef-description">
+          Nikos draws inspiration from the Mediterranean way
+          of life. Fresh produce, vibrant flavours and generous
+          hospitality define his approach to cooking.
+        </p>
+        <a href="our chefs.html" class="yum-chefs-button">DISCOVER THE CHEFS <span>↗</span></a>
+      </div>
+    </article>
+
+    <!-- CHEF 08 -->
+    <article class="yum-chef-slide">
+      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=2000&q=90" alt="Chef preparing food">
+      <div class="yum-chef-shade"></div>
+      <div class="yum-chef-story">
+        <p class="yum-chefs-eyebrow">THE YUM LIST · CHEF STORIES</p>
+        <span class="yum-chef-number">08 / 10</span>
+        <div class="yum-chefs-line"></div>
+        <p class="yum-chef-category">LATIN AMERICAN CUISINE · PERU</p>
+        <h1>Flavours with<br><em>a story.</em></h1>
+        <h2>Chef Mateo Castillo</h2>
+        <p class="yum-chef-description">
+          Mateo explores the colours and character of Latin
+          American cuisine. His cooking honours regional
+          ingredients while embracing a fresh creative perspective.
+        </p>
+        <a href="#chefs" class="yum-chefs-button">DISCOVER THE CHEFS <span>↗</span></a>
+      </div>
+    </article>
+
+    <!-- CHEF 09 -->
+    <article class="yum-chef-slide">
+      <img src="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=2000&q=90" alt="Creative culinary presentation">
+      <div class="yum-chef-shade"></div>
+      <div class="yum-chef-story">
+        <p class="yum-chefs-eyebrow">THE YUM LIST · CHEF STORIES</p>
+        <span class="yum-chef-number">09 / 10</span>
+        <div class="yum-chefs-line"></div>
+        <p class="yum-chef-category">INNOVATIVE CUISINE · SWEDEN</p>
+        <h1>Tomorrow's cuisine,<br><em>today.</em></h1>
+        <h2>Chef Astrid Lindberg</h2>
+        <p class="yum-chef-description">
+          Astrid believes the future of gastronomy begins with
+          curiosity and responsibility. Her philosophy celebrates
+          thoughtful ingredients, creativity and sustainable ideas.
+        </p>
+        <a href="#chefs" class="yum-chefs-button">DISCOVER THE CHEFS <span>↗</span></a>
+      </div>
+    </article>
+
+    <!-- CHEF 10 -->
+    <article class="yum-chef-slide">
+      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2000&q=90" alt="Beautiful culinary creation">
+      <div class="yum-chef-shade"></div>
+      <div class="yum-chef-story">
+        <p class="yum-chefs-eyebrow">THE YUM LIST · CHEF STORIES</p>
+        <span class="yum-chef-number">10 / 10</span>
+        <div class="yum-chefs-line"></div>
+        <p class="yum-chef-category">GLOBAL GASTRONOMY · INTERNATIONAL</p>
+        <h1>One world.<br><em>Endless flavours.</em></h1>
+        <h2>Meet the next generation</h2>
+        <p class="yum-chef-description">
+          Across continents and cultures, a new generation
+          of culinary voices is redefining the dining experience.
+          Discover the people and ideas shaping what comes next.
+        </p>
+        <a href="#chefs" class="yum-chefs-button">EXPLORE ALL CHEFS <span>↗</span></a>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- SLIDER CONTROLS -->
+  <div class="yum-chefs-controls">
+
+    <button class="yum-chef-prev" aria-label="Previous chef">←</button>
+
+    <div class="yum-chefs-counter">
+      <span id="yumCurrentSlide">01</span>
+      <span class="yum-counter-line"></span>
+      <span>10</span>
+    </div>
+
+    <button class="yum-chef-next" aria-label="Next chef">→</button>
+
+  </div>
+
+  <!-- PROGRESS BAR -->
+  <div class="yum-chefs-progress">
+    <span id="yumChefsProgress"></span>
+  </div>
+
+  <div class="yum-chefs-scroll">
+    <span></span> DISCOVER THE PEOPLE BEHIND THE FOOD
+  </div>
+
+</section>
+
+
+<!-- =========================================
+     THE PEOPLE BEHIND THE FOOD
+========================================= -->
+
+<section class="yum-chefs-editorial">
+
+  <div class="yum-editorial-container">
+
+    <div class="yum-editorial-label">
+      <span></span>
+      BEYOND THE KITCHEN
+      <span></span>
+    </div>
+
+    <h2>
+      Every great dish has<br>
+      <em>a story worth telling.</em>
+    </h2>
+
+    <p class="yum-editorial-intro">
+      Behind every unforgettable dining experience is a chef
+      with a vision, a passion and a story. From preserving
+      culinary traditions to creating new expressions of
+      gastronomy, chefs bring cultures, ingredients and people
+      together through the universal language of food.
+    </p>
+
+    <div class="yum-editorial-divider"></div>
+
+    <div class="yum-editorial-columns">
+
+      <div class="yum-editorial-item">
+        <span>01</span>
+        <h3>The Passion</h3>
+        <p>
+          Celebrating the dedication, creativity and craftsmanship
+          that transform everyday ingredients into extraordinary
+          culinary experiences.
+        </p>
+      </div>
+
+      <div class="yum-editorial-item">
+        <span>02</span>
+        <h3>The Heritage</h3>
+        <p>
+          Discovering the traditions, cultures and personal journeys
+          that inspire chefs and shape the flavours of the world.
+        </p>
+      </div>
+
+      <div class="yum-editorial-item">
+        <span>03</span>
+        <h3>The Innovation</h3>
+        <p>
+          Exploring the talented minds redefining gastronomy
+          through fresh ideas, contemporary techniques and
+          unforgettable creations.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="yum-editorial-closing">
+      <p>
+        THE YUM LIST
+      </p>
+
+      <h3>
+        More than food.<br>
+        <em>It's about the people behind it.</em>
+      </h3>
+
+      <a href="#chefs">
+        MEET OUR CHEFS <span>↗</span>
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+ <!-- =====================================================
+         PREMIUM CHEFELITE FOOTER
+    ===================================================== -->
+
+    <footer class="chef-footer">
+
+        <!-- =================================================
+             FOOTER MAIN CONTENT
+        ================================================ -->
+
+        <div class="chef-footer-main">
+
+
+            <!-- =================================================
+                 BRAND COLUMN
+            ================================================ -->
+
+            <div class="chef-footer-brand">
+
+                <!-- Brand Logo -->
+                <a
+                    href="index.html"
+                    class="chef-footer-logo"
+                    aria-label="ChefElite Home"
+                >
+
+                    <img
+                        src="../IMAGES/Backgrounds/logo1.png"
+                        alt="ChefElite logo"
+                    >
+
+                </a>
+
+
+                <!-- Brand Description -->
+                <p class="chef-footer-description">
+
+                    A curated world of culinary excellence,
+                    hospitality, discovery and extraordinary taste.
+
+                </p>
+
+
+                <!-- Brand Signature -->
+                <div class="chef-footer-signature">
+
+                    <span>
+                        Featuring
+                    </span>
+
+    <strong class="block mt-2 font-serif text-[21px] md:text-[25px] font-normal tracking-[0.045em] text-[#526b52]">
+        Bernard Garth Hartzenberg
+    </strong>
+
+                </div>
+
+            </div>
+
+            <!-- =================================================
+                 EXPLORE COLUMN
+            ================================================ -->
+
+            <div class="chef-footer-column">
+
+                <span class="chef-footer-heading">
+                    Explore
+                </span>
+
+
+                <a href="index.html">
+                    Home
+                </a>
+
+
+                <a href="about.html">
+                    About Us
+                </a>
+
+
+                <a href="stay.html">
+                    Stay
+                </a>
+
+
+                <a href="eat.html">
+                    Eat/Drink
+                </a>
+
+
+                <a href="travel.html">
+                    Travel
+                </a>
+
+            </div>
+
+
+            <!-- =================================================
+                 DISCOVER COLUMN
+            ================================================ -->
+
+            <div class="chef-footer-column">
+
+                <span class="chef-footer-heading">
+                    Discover
+                </span>
+
+
+                <a href="drink.html">
+                    Drink
+                </a>
+
+
+                <a href="interview.html">
+                    Interview
+                </a>
+
+
+                <a href="wellness.html">
+                    Wellness
+                </a>
+
+
+                <a href="opinion.html">
+                    Opinion
+                </a>
+
+
+                <a href="discover.html">
+                    The Chef
+                </a>
+
+            </div>
+
+
+            <!-- =================================================
+                 CONNECT COLUMN
+            ================================================ -->
+
+            <div class="chef-footer-column chef-footer-connect">
+
+                <span class="chef-footer-heading">
+                    Connect
+                </span>
+
+
+                <p>
+                    For collaborations, culinary
+                    conversations and enquiries.
+                </p>
+<a
+    href="mailto:noahsarktvet@gmail.com"
+    class="chef-footer-email"
+    style="
+        display: inline-block;
+        padding: 14px 32px;
+        background: linear-gradient(135deg, #c9a45c, #a9823f);
+        color: #ffffff;
+        font-family: 'Georgia', serif;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-decoration: none;
+        text-transform: uppercase;
+        border: 1px solid #dfc58b;
+        border-radius: 0;
+        box-shadow: 0 5px 18px rgba(0,0,0,0.18);
+        transition: all 0.3s ease;
+        cursor: pointer;
+    "
+    onmouseover="
+        this.style.background='linear-gradient(135deg, #ead6a0, #c9a45c)';
+        this.style.color='#171717';
+        this.style.transform='translateY(-4px)';
+        this.style.boxShadow='0 10px 28px rgba(201,164,92,0.35)';
+        this.style.borderColor='#f0dca5';
+    "
+    onmouseout="
+        this.style.background='linear-gradient(135deg, #c9a45c, #a9823f)';
+        this.style.color='#ffffff';
+        this.style.transform='translateY(0)';
+        this.style.boxShadow='0 5px 18px rgba(0,0,0,0.18)';
+        this.style.borderColor='#dfc58b';
+    "
+>
+    ✦ Get in Touch ↗
+</a>
+            </div>
+
+        </div>
+
+        <!-- =================================================
+             FOOTER DIVIDER
+        ================================================ -->
+
+        <div class="chef-footer-divider"></div>
+
+
+        <!-- =================================================
+             FOOTER SIGNATURE
+        ================================================ -->
+
+        <div class="chef-footer-quote">
+
+            <span>
+                Uncompromising vision
+            </span>
+
+            <b>
+                ·
+            </b>
+
+            <span>
+                Extraordinary taste
+            </span>
+
+        </div>
+
+
+        <!-- =================================================
+             FOOTER CREDIT
+        ================================================ -->
+
+        <div class="chef-footer-credit">
+
+            Crafted for culinary excellence.
+
+        </div>
+
+
+        <!-- =================================================
+             FOOTER BOTTOM
+        ================================================ -->
+
+        <div class="chef-footer-bottom">
+
+            <!-- =================================================
+                 COPYRIGHT
+            ================================================ -->
+
+            <p class="chef-footer-copyright">
+
+                © 2026 ChefElite™. All rights reserved.
+
+            </p>
+
+
+            <!-- =================================================
+                 LEGAL LINKS
+            ================================================ -->
+
+            <div class="chef-footer-legal">
+
+                <a href="https://www.chefelite.com/privacy-policy">
+                    Privacy
+                </a>
+
+                <a href="https://www.chefelite.com/terms-of-service">
+                    Terms
+                </a>
+
+                <a href="https://www.chefelite.com/cookies-policy">
+                    Cookies
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+<aside class="chef-app-dock" aria-label="Social apps dock">
+  <a href="https://wa.me/your-number" class="chef-app whatsapp" aria-label="WhatsApp" target="_blank" rel="noopener">
+    <span class="chef-app-name">WhatsApp</span>
+    <span class="chef-app-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 0a12 12 0 0 0-10.2 18.3L0 24l5.9-1.5A12 12 0 0 0 12 24a12 12 0 0 0 8.5-20.5ZM12 21.9a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.3-.4A9.9 9.9 0 1 1 12 21.9Zm5.4-7.4c-.3-.1-1.8-.9-2.1-1s-.5-.1-.7.2-.8 1-.9 1.2-.3.2-.6.1a8.1 8.1 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.4-.5.2-.4c.1-.2 0-.4 0-.5s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1 2.1 3.3 5.2 4.5c.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4s.3-1.3.2-1.4-.3-.2-.6-.3Z"/></svg>
+    </span>
+  </a>
+
+  <a href="https://www.instagram.com/chefbgh_cpt?utm_source=ig_web_button_share_sheet&gwpx=ZDNlZDc0MzIxNw==" class="chef-app instagram" aria-label="Instagram" target="_blank" rel="noopener">
+    <span class="chef-app-name">Instagram</span>
+    <span class="chef-app-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8Zm9.7 1.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+    </span>
+  </a>
+
+  <a href="https://www.facebook.com/TheRealChefbgh" class="chef-app facebook" aria-label="Facebook" target="_blank" rel="noopener">
+    <span class="chef-app-name">Facebook</span>
+    <span class="chef-app-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.5v3.2h2.8V22h3.2Z"/></svg>
+    </span>
+  </a>
+
+  <a href="https://www.youtube.com/channel/UClW5hMi-PTn61HNG0rja8dA" class="chef-app youtube" aria-label="YouTube" target="_blank" rel="noopener">
+    <span class="chef-app-name">YouTube</span>
+    <span class="chef-app-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.9 15.1V8.9l6 3.1-6 3.1Z"/></svg>
+
+  <a href="https://www.tiktok.com/@chefbgh_cpt" class="chef-app tiktok" aria-label="TikTok" target="_blank" rel="noopener">
+    <span class="chef-app-name">TikTok</span>
+    <span class="chef-app-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M19.6 6.2a4.8 4.8 0 0 1-3-1.1V16a6.4 6.4 0 1 1-5.5-6.3v3.3a3.1 3.1 0 1 0 2.2 3V2h3.1a4.8 4.8 0 0 0 3.2 4.2Z"/></svg>
+    </span>
+  </a>
+
+  <a href="https://www.linkedin.com/in/bernard-garth-hartzenberg-2a135887/" class="chef-app linkedin" aria-label="LinkedIn" target="_blank" rel="noopener">
+    <span class="chef-app-name">LinkedIn</span>
+    <span class="chef-app-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M6.9 8.5H3.6V20h3.3V8.5ZM5.3 4a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM20.4 13.1c0-3.2-1.7-4.9-4.2-4.9-1.9 0-2.8 1-3.3 1.8V8.5H9.6c0 .9 0 11.5 0 11.5h3.3v-6.4c0-.3 0-.7.1-.9.3-.7.9-1.4 2-1.4 1.4 0 2 1.1 2 2.7V20h3.3v-6.9Z"/></svg>
+    </span>
+  </a>
+
+  <a href="https://www.x.com/chefbgh_cpt" class="chef-app x" aria-label="X" target="_blank" rel="noopener">
+    <span class="chef-app-name">X</span>
+    <span class="chef-app-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l8-9.1L1 2h7l4.8 6.4L18.2 2Zm-1.2 18h1.9L7 3.9H5L17 20Z"/></svg>
+    </span>
+  </a>
+
+  <a href="mailto:chefbgh021@gmail.com" class="chef-app email" aria-label="Email The Yum List">
+  <span class="chef-app-name">Email</span>
+  <span class="chef-app-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24">
+      <path d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm9 8L3 7v10h18V7l-9 6Zm0-2 8-4H4l8 4Z"/>
+    </svg>
+  </span>
+</a>
+
+</aside>
+
+    <!-- =====================================================
+         SCRIPTS
+    ===================================================== -->
+
+    <script src="../JS/index.js"></script>
+
+
+    <!-- =====================================================
+         SCRIPTS
+    ===================================================== -->
+
+    <script src="../JS/shared.js"></script>
+     <script src="../JS/our chefs.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,606 @@
+
+/* =========================================
+   THE YUM LIST — 10 CHEF EDITORIAL SLIDER
+========================================= */
+
+.yum-chefs-hero {
+  position: relative;
+  width: 100%;
+  height: 850px;
+  min-height: 700px;
+  max-height: 950px;
+  overflow: hidden;
+  background: #171913;
+  color: #fff;
+}
+
+/* SLIDING TRACK */
+
+.yum-chef-track {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  transition: transform 1.1s cubic-bezier(.77, 0, .18, 1);
+  will-change: transform;
+}
+
+.yum-chef-slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* IMAGE */
+
+.yum-chef-slide > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  transform: scale(1.04);
+  transition: transform 7s ease;
+}
+
+.yum-chef-slide.active > img {
+  transform: scale(1);
+}
+
+/* DARK OVERLAY */
+
+.yum-chef-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10,14,10,.91) 0%,
+      rgba(10,14,10,.76) 38%,
+      rgba(10,14,10,.25) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(0,0,0,.55),
+      transparent 60%
+    );
+}
+
+/* STORY CONTENT */
+
+.yum-chef-story {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 9%;
+  width: 80%;
+  max-width: 780px;
+  transform: translateY(-50%);
+  padding: 30px 0;
+}
+
+.yum-chefs-eyebrow {
+  color: #d5be91;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-bottom: 20px;
+}
+
+.yum-chef-number {
+  display: block;
+  color: rgba(255,255,255,.65);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.yum-chefs-line {
+  width: 60px;
+  height: 1px;
+  background: #d5be91;
+  margin-bottom: 25px;
+}
+
+.yum-chef-category {
+  color: #d5be91;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.yum-chef-story h1 {
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(55px, 7vw, 88px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin: 0 0 22px;
+}
+
+.yum-chef-story h1 em {
+  color: #d5be91;
+  font-weight: 400;
+}
+
+.yum-chef-story h2 {
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0 0 15px;
+}
+
+.yum-chef-description {
+  max-width: 570px;
+  color: rgba(255,255,255,.82);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 2;
+  margin-bottom: 30px;
+}
+
+/* BUTTON */
+
+.yum-chefs-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding: 18px 30px;
+  background: linear-gradient(135deg,#e0c994,#b99658);
+  border: 1px solid #d5be91;
+  color: #191a14;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: all .35s ease;
+}
+
+.yum-chefs-button span {
+  font-size: 17px;
+}
+
+.yum-chefs-button:hover {
+  background: transparent;
+  color: #d5be91;
+  transform: translateY(-4px);
+}
+
+/* ARROWS AND COUNTER */
+
+.yum-chefs-controls {
+  position: absolute;
+  z-index: 10;
+  right: 7%;
+  bottom: 75px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.yum-chefs-controls button {
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255,255,255,.6);
+  background: transparent;
+  color: white;
+  font-size: 21px;
+  cursor: pointer;
+  transition: all .3s ease;
+}
+
+.yum-chefs-controls button:hover {
+  background: #d5be91;
+  color: #171713;
+  border-color: #d5be91;
+}
+
+.yum-chefs-counter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.yum-counter-line {
+  width: 35px;
+  height: 1px;
+  background: #d5be91;
+}
+
+/* PROGRESS BAR */
+
+.yum-chefs-progress {
+  position: absolute;
+  z-index: 10;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(255,255,255,.2);
+}
+
+.yum-chefs-progress span {
+  display: block;
+  width: 10%;
+  height: 100%;
+  background: #d5be91;
+  transition: width .8s ease;
+}
+
+/* BOTTOM LABEL */
+
+.yum-chefs-scroll {
+  position: absolute;
+  z-index: 5;
+  left: 7%;
+  bottom: 35px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255,255,255,.65);
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.yum-chefs-scroll span {
+  width: 35px;
+  height: 1px;
+  background: #d5be91;
+}
+
+/* TABLET */
+
+@media(max-width: 768px) {
+
+  .yum-chefs-hero {
+    height: 800px;
+    min-height: 700px;
+  }
+
+  .yum-chef-story {
+    left: 7%;
+    width: 86%;
+  }
+
+  .yum-chef-story h1 {
+    font-size: clamp(48px, 9vw, 70px);
+  }
+
+  .yum-chef-description {
+    max-width: 500px;
+    font-size: 13px;
+  }
+
+  .yum-chefs-controls {
+    right: 7%;
+    bottom: 65px;
+  }
+
+  .yum-chefs-scroll {
+    left: 7%;
+    bottom: 30px;
+  }
+
+}
+
+/* MOBILE */
+
+@media(max-width: 480px) {
+
+  .yum-chefs-hero {
+    height: 780px;
+    min-height: 700px;
+  }
+
+  .yum-chef-slide > img {
+    object-position: 60% center;
+  }
+
+  .yum-chef-shade {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(10,14,10,.85),
+        rgba(10,14,10,.45)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(0,0,0,.7),
+        transparent 75%
+      );
+  }
+
+  .yum-chef-story {
+    left: 7%;
+    width: 86%;
+    top: 46%;
+  }
+
+  .yum-chefs-eyebrow {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+
+  .yum-chef-number {
+    font-size: 9px;
+  }
+
+  .yum-chef-story h1 {
+    font-size: 45px;
+    letter-spacing: -1px;
+  }
+
+  .yum-chef-story h2 {
+    font-size: 21px;
+  }
+
+  .yum-chef-description {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .yum-chefs-button {
+    padding: 16px 20px;
+    font-size: 9px;
+  }
+
+  .yum-chefs-controls {
+    right: 7%;
+    bottom: 55px;
+    gap: 9px;
+  }
+
+  .yum-chefs-controls button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .yum-chefs-scroll {
+    display: none;
+  }
+
+}
+
+/* =========================================
+   YUM LIST — CHEFS EDITORIAL SECTION
+========================================= */
+
+.yum-chefs-editorial {
+  position: relative;
+  width: 100%;
+  padding: 110px 25px;
+  background: #f5f2eb;
+  color: #20251d;
+  overflow: hidden;
+}
+
+.yum-editorial-container {
+  max-width: 1150px;
+  margin: auto;
+  text-align: center;
+}
+
+/* SECTION LABEL */
+
+.yum-editorial-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: #a58b5d;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 30px;
+}
+
+.yum-editorial-label span {
+  width: 35px;
+  height: 1px;
+  background: #c5ad7d;
+}
+
+/* MAIN HEADING */
+
+.yum-editorial-container > h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 5vw, 65px);
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: -1.5px;
+  margin: 0 0 25px;
+}
+
+.yum-editorial-container > h2 em {
+  color: #aa8b54;
+  font-weight: 400;
+}
+
+/* INTRODUCTION */
+
+.yum-editorial-intro {
+  max-width: 760px;
+  margin: 0 auto;
+  color: #77766e;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 2.1;
+}
+
+/* DIVIDER */
+
+.yum-editorial-divider {
+  width: 65px;
+  height: 1px;
+  background: #c4a76f;
+  margin: 45px auto 55px;
+}
+
+/* THREE COLUMNS */
+
+.yum-editorial-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 45px;
+  text-align: left;
+  margin-bottom: 90px;
+}
+
+.yum-editorial-item {
+  padding: 10px 15px;
+  border-left: 1px solid #d9c9a9;
+}
+
+.yum-editorial-item > span {
+  display: block;
+  color: #b39864;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.yum-editorial-item h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  font-weight: 400;
+  margin: 0 0 15px;
+}
+
+.yum-editorial-item p {
+  color: #77766e;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 2;
+  margin: 0;
+}
+
+/* CLOSING FEATURE */
+
+.yum-editorial-closing {
+  padding: 65px 25px;
+  background: #20271f;
+  color: white;
+  text-align: center;
+}
+
+.yum-editorial-closing > p {
+  color: #d5be91;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-bottom: 22px;
+}
+
+.yum-editorial-closing h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.35;
+  font-weight: 400;
+  margin: 0 0 30px;
+}
+
+.yum-editorial-closing h3 em {
+  color: #d5be91;
+  font-weight: 400;
+}
+
+.yum-editorial-closing a {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  padding: 16px 28px;
+  border: 1px solid #c8ad78;
+  color: #d5be91;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: .35s ease;
+}
+
+.yum-editorial-closing a:hover {
+  background: #d5be91;
+  color: #20271f;
+  transform: translateY(-4px);
+}
+
+/* TABLET */
+
+@media(max-width: 768px) {
+
+  .yum-chefs-editorial {
+    padding: 85px 22px;
+  }
+
+  .yum-editorial-columns {
+    gap: 25px;
+  }
+
+  .yum-editorial-item {
+    padding-left: 12px;
+  }
+
+  .yum-editorial-item h3 {
+    font-size: 21px;
+  }
+
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+  .yum-chefs-editorial {
+    padding: 75px 20px;
+  }
+
+  .yum-editorial-label {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+
+  .yum-editorial-intro {
+    font-size: 13px;
+    line-height: 2;
+  }
+
+  .yum-editorial-divider {
+    margin: 35px auto 40px;
+  }
+
+  .yum-editorial-columns {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-bottom: 55px;
+  }
+
+  .yum-editorial-item {
+    padding: 5px 15px;
+  }
+
+  .yum-editorial-item > span {
+    font-size: 25px;
+    margin-bottom: 10px;
+  }
+
+  .yum-editorial-item h3 {
+    font-size: 24px;
+  }
+
+  .yum-editorial-closing {
+    padding: 50px 18px;
+  }
+
+}

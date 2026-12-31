@@ -1,0 +1,473 @@
+
+/* ==========================================
+   THE YUM LIST — LUXURY CONTACT PAGE
+========================================== */
+
+:root {
+  --yum-gold: #c7a66a;
+  --yum-gold-light: #e6d1a1;
+  --yum-dark: #171714;
+  --yum-cream: #f8f6f0;
+  --yum-white: #ffffff;
+}
+
+
+/* ==========================================
+   HERO SECTION
+========================================== */
+
+.yum-contact-hero {
+  min-height: 690px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(12, 12, 10, 0.82),
+      rgba(12, 12, 10, 0.35)
+    ),
+    url("IMAGES/13.jpg") center/cover no-repeat;
+  color: white;
+}
+
+.yum-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(0,0,0,0.45),
+    transparent 65%
+  );
+}
+
+.yum-hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(1100px, 90%);
+  padding: 100px 0 85px;
+  text-align: center;
+}
+
+.yum-hero-label,
+.yum-eyebrow {
+  color: var(--yum-gold);
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 600;
+}
+
+.yum-hero-line {
+  width: 55px;
+  height: 1px;
+  background: var(--yum-gold);
+  margin: 30px auto;
+}
+
+.yum-hero-content h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: -2px;
+  margin: 0;
+}
+
+.yum-hero-content h1 em,
+.yum-contact-intro h2 em,
+.yum-contact-information h2 em,
+.yum-final-cta h2 em {
+  color: var(--yum-gold);
+  font-weight: 400;
+}
+
+.yum-hero-content > p {
+  max-width: 590px;
+  margin: 28px auto 35px;
+  font-size: 16px;
+  line-height: 1.9;
+  color: rgba(255,255,255,0.85);
+}
+
+.yum-hero-button,
+.yum-final-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  padding: 17px 32px;
+  background: var(--yum-gold);
+  color: #171714;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  border: 1px solid var(--yum-gold);
+  transition: all 0.35s ease;
+}
+
+.yum-hero-button:hover,
+.yum-final-button:hover {
+  background: transparent;
+  color: var(--yum-gold-light);
+  border-color: var(--yum-gold-light);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(199,166,106,0.2);
+}
+
+.yum-hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 110px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.65);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+
+/* ==========================================
+   INTRODUCTION
+========================================== */
+
+.yum-contact-intro {
+  padding: 110px 20px;
+  text-align: center;
+  background: var(--yum-cream);
+}
+
+.yum-contact-intro h2,
+.yum-contact-information h2,
+.yum-final-cta h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 5vw, 65px);
+  line-height: 1.15;
+  font-weight: 400;
+  margin: 25px 0;
+  color: var(--yum-dark);
+}
+
+.yum-gold-divider {
+  width: 65px;
+  height: 2px;
+  background: var(--yum-gold);
+  margin: 25px auto;
+}
+
+.yum-intro-description {
+  max-width: 690px;
+  margin: auto;
+  color: #77736c;
+  line-height: 2;
+  font-size: 15px;
+}
+
+
+/* ==========================================
+   CONTACT SECTION
+========================================== */
+
+.yum-contact-section {
+  padding: 110px 7%;
+  background: #fff;
+}
+
+.yum-contact-grid {
+  max-width: 1250px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 90px;
+  align-items: start;
+}
+
+.yum-contact-information h2 {
+  font-size: clamp(43px, 5vw, 60px);
+}
+
+.yum-contact-information .yum-gold-divider {
+  margin-left: 0;
+}
+
+.yum-contact-description {
+  font-size: 15px;
+  line-height: 2;
+  color: #77736c;
+  margin-bottom: 45px;
+}
+
+.yum-contact-method {
+  display: flex;
+  gap: 22px;
+  padding: 25px 0;
+  border-bottom: 1px solid #e9e5dc;
+}
+
+.yum-method-number {
+  color: var(--yum-gold);
+  font-family: Georgia, serif;
+  font-size: 19px;
+}
+
+.yum-contact-method h3 {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--yum-dark);
+  margin: 0 0 10px;
+}
+
+.yum-contact-method a {
+  color: #8f713e;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.yum-contact-method a:hover {
+  color: #171714;
+}
+
+.yum-contact-method p {
+  color: #858078;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.yum-contact-signature {
+  margin-top: 55px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.yum-contact-signature span:first-child {
+  font-family: Georgia, serif;
+  letter-spacing: 4px;
+  color: var(--yum-gold);
+  font-size: 15px;
+}
+
+.yum-contact-signature span:last-child {
+  color: #99938a;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+}
+
+
+/* ==========================================
+   CONTACT FORM PANEL
+========================================== */
+
+.yum-form-panel {
+  padding: 55px;
+  background: #f8f6f1;
+  border: 1px solid #eee9df;
+}
+
+.yum-form-heading {
+  margin-bottom: 35px;
+}
+
+.yum-form-heading h3 {
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: 400;
+  color: var(--yum-dark);
+  margin: 15px 0;
+}
+
+.yum-form-heading > p:last-child {
+  color: #827d74;
+  font-size: 14px;
+}
+
+.yum-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.yum-form-group {
+  margin-bottom: 25px;
+}
+
+.yum-form-group label {
+  display: block;
+  color: #777067;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.yum-form-group input,
+.yum-form-group select,
+.yum-form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px solid #ded9cf;
+  border-radius: 0;
+  background: #fff;
+  color: #26241f;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.yum-form-group input:focus,
+.yum-form-group select:focus,
+.yum-form-group textarea:focus {
+  border-color: var(--yum-gold);
+  box-shadow: 0 0 0 3px rgba(199,166,106,0.12);
+}
+
+.yum-form-group textarea {
+  resize: vertical;
+  min-height: 145px;
+}
+
+.yum-submit-button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 19px 23px;
+  border: 1px solid var(--yum-gold);
+  border-radius: 0;
+  background: var(--yum-dark);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.yum-submit-button:hover {
+  background: var(--yum-gold);
+  color: var(--yum-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(199,166,106,0.2);
+}
+
+.yum-form-note {
+  font-size: 11px;
+  color: #928c82;
+  line-height: 1.7;
+  margin-top: 18px;
+}
+
+
+/* ==========================================
+   FINAL CALL TO ACTION
+========================================== */
+
+.yum-final-cta {
+  padding: 110px 20px;
+  text-align: center;
+  background: var(--yum-dark);
+  color: white;
+}
+
+.yum-final-cta h2 {
+  color: white;
+  margin: 25px 0;
+}
+
+.yum-final-cta > p:not(.yum-eyebrow) {
+  max-width: 570px;
+  margin: 0 auto 35px;
+  color: #c3beb3;
+  font-size: 14px;
+  line-height: 2;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 900px) {
+
+  .yum-contact-grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .yum-form-panel {
+    padding: 40px;
+  }
+
+  .yum-contact-section {
+    padding: 80px 6%;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .yum-contact-hero {
+    min-height: 600px;
+  }
+
+  .yum-hero-content {
+    padding: 80px 0 50px;
+  }
+
+  .yum-hero-content h1 {
+    font-size: 47px;
+    letter-spacing: -1px;
+  }
+
+  .yum-hero-content > p {
+    font-size: 14px;
+  }
+
+  .yum-hero-bottom {
+    margin-top: 75px;
+    gap: 15px;
+    font-size: 8px;
+  }
+
+  .yum-contact-intro {
+    padding: 75px 22px;
+  }
+
+  .yum-contact-section {
+    padding: 70px 20px;
+  }
+
+  .yum-contact-information h2 {
+    font-size: 45px;
+  }
+
+  .yum-form-panel {
+    padding: 27px 20px;
+  }
+
+  .yum-form-heading h3 {
+    font-size: 29px;
+  }
+
+  .yum-form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .yum-final-cta {
+    padding: 85px 20px;
+  }
+
+  .yum-final-cta h2 {
+    font-size: 42px;
+  }
+
+}

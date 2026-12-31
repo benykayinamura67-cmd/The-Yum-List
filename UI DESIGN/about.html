@@ -1,0 +1,1768 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Us | The Yum List®</title>
+
+<meta name="description" content="Discover The Yum List®, an independent international gourmet travel publication established in 2010, featuring first-hand restaurant reviews, luxury hotels, travel and wellness.">
+
+<link rel="icon" href="https://www.theyumlist.net/wp-content/uploads/2026/01/Favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================================
+   THE YUM LIST - PREMIUM ABOUT PAGE
+===================================================== */
+
+:root {
+    --dark: #171715;
+    --dark-soft: #22221f;
+    --gold: #bd9b62;
+    --gold-light: #dfc79b;
+    --cream: #f7f5ef;
+    --white: #ffffff;
+    --text: #393832;
+    --muted: #77756e;
+    --border: rgba(189,155,98,.28);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: min(1180px, 90%);
+    margin: auto;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--dark);
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.95;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.yum-header {
+    position: relative;
+    z-index: 100;
+    background: var(--dark);
+    border-bottom: 1px solid rgba(189,155,98,.25);
+}
+
+.yum-navigation {
+    min-height: 88px;
+    width: min(1400px, 92%);
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.yum-brand {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.yum-brand strong {
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    font-weight: 500;
+}
+
+.yum-brand span {
+    color: #aaa69d;
+    font-size: 8px;
+    letter-spacing: 2.5px;
+    margin-top: 4px;
+}
+
+.yum-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.yum-nav-links a {
+    color: #e9e5dc;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    transition: color .3s ease;
+}
+
+.yum-nav-links a:hover,
+.yum-nav-links a.active {
+    color: var(--gold-light);
+}
+
+.yum-nav-contact {
+    border: 1px solid var(--gold);
+    padding: 13px 19px;
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    transition: .3s ease;
+    white-space: nowrap;
+}
+
+.yum-nav-contact:hover {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.about-hero {
+    min-height: 650px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(17,17,15,.91) 0%,
+            rgba(17,17,15,.65) 48%,
+            rgba(17,17,15,.15) 100%
+        ),
+        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=85')
+        center/cover no-repeat;
+}
+
+.hero-content {
+    width: min(1180px, 90%);
+    margin: auto;
+    padding: 100px 0;
+    color: white;
+}
+
+.hero-content .eyebrow {
+    margin-bottom: 28px;
+}
+
+.hero-content h1 {
+    max-width: 800px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 88px);
+    line-height: 1.08;
+    font-weight: 400;
+    margin-bottom: 28px;
+}
+
+.hero-content h1 em {
+    color: var(--gold-light);
+    font-weight: 400;
+}
+
+.hero-content p {
+    max-width: 620px;
+    color: #e3dfd6;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.hero-line {
+    width: 75px;
+    height: 2px;
+    background: var(--gold);
+    margin: 30px 0;
+}
+
+/* =====================================================
+   INTRODUCTION
+===================================================== */
+
+.about-intro {
+    padding: 115px 0;
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 90px;
+    align-items: center;
+}
+
+.intro-heading h2 {
+    margin-top: 23px;
+}
+
+.intro-heading .intro-note {
+    margin-top: 30px;
+    padding-left: 22px;
+    border-left: 2px solid var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.7;
+    color: #777064;
+}
+
+.intro-copy p {
+    font-size: 15px;
+    line-height: 2;
+    color: #66645e;
+    margin-bottom: 20px;
+}
+
+.intro-copy strong {
+    color: var(--dark);
+}
+
+/* =====================================================
+   PUBLICATION STATISTICS
+===================================================== */
+
+.heritage-strip {
+    background: var(--dark);
+    padding: 58px 0;
+}
+
+.heritage-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    text-align: center;
+}
+
+.heritage-item {
+    border-right: 1px solid rgba(255,255,255,.13);
+}
+
+.heritage-item:last-child {
+    border-right: none;
+}
+
+.heritage-item strong {
+    display: block;
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    font-weight: 400;
+}
+
+.heritage-item span {
+    display: block;
+    margin-top: 9px;
+    color: #c1bdb4;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* =====================================================
+   OUR PHILOSOPHY
+===================================================== */
+
+.philosophy-section {
+    padding: 115px 0;
+}
+
+.philosophy-heading {
+    max-width: 730px;
+    margin-bottom: 60px;
+}
+
+.philosophy-heading h2 {
+    margin: 18px 0;
+}
+
+.philosophy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.philosophy-card {
+    background: white;
+    padding: 38px 30px;
+    border: 1px solid #e9e5db;
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.philosophy-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 45px rgba(0,0,0,.07);
+}
+
+.card-number {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+}
+
+.philosophy-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 500;
+    margin: 20px 0 14px;
+    color: var(--dark);
+}
+
+.philosophy-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* =====================================================
+   FULL WIDTH EDITORIAL IMAGE
+===================================================== */
+
+.editorial-image {
+    height: 470px;
+    position: relative;
+    background:
+        linear-gradient(rgba(0,0,0,.20), rgba(0,0,0,.45)),
+        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=85')
+        center/cover no-repeat;
+}
+
+.editorial-image-caption {
+    position: absolute;
+    bottom: 45px;
+    left: max(5%, calc((100% - 1180px)/2));
+    color: white;
+}
+
+.editorial-image-caption span {
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.editorial-image-caption h2 {
+    margin-top: 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 55px);
+    font-weight: 400;
+}
+
+/* =====================================================
+   WHAT WE DO
+===================================================== */
+
+.what-we-do {
+    padding: 115px 0;
+    background: white;
+}
+
+.what-heading {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 65px;
+}
+
+.what-heading h2 {
+    margin: 18px 0;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    position: relative;
+    min-height: 370px;
+    overflow: hidden;
+    background: var(--dark);
+    color: white;
+}
+
+.service-card img {
+    width: 100%;
+    height: 100%;
+    min-height: 370px;
+    object-fit: cover;
+    transition: transform .7s ease;
+}
+
+.service-card:hover img {
+    transform: scale(1.07);
+}
+
+.service-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,.9),
+        rgba(0,0,0,.05) 85%
+    );
+}
+
+.service-overlay span {
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.service-overlay h3 {
+    margin: 12px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.service-overlay p {
+    color: #e2ded5;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =====================================================
+   EDITORIAL STANDARDS
+===================================================== */
+
+.standards-section {
+    padding: 120px 0;
+    background: #eeece5;
+}
+
+.standards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 85px;
+    align-items: start;
+}
+
+.standards-heading h2 {
+    margin: 20px 0;
+}
+
+.standards-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    margin-top: 20px;
+}
+
+.standards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.standard-item {
+    padding: 25px 0;
+    border-bottom: 1px solid #d9d5cb;
+}
+
+.standard-item:first-child {
+    padding-top: 0;
+}
+
+.standard-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+.standard-item p {
+    color: #747168;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* =====================================================
+   EDITOR PROFILE
+===================================================== */
+
+.editor-section {
+    padding: 120px 0;
+    background: white;
+}
+
+.editor-grid {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 85px;
+    align-items: center;
+}
+
+.editor-portrait {
+    min-height: 560px;
+    position: relative;
+    background:
+        linear-gradient(160deg, #3b3830, #171715);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.editor-portrait::before {
+    content: "M";
+    font-family: 'Playfair Display', serif;
+    font-size: 230px;
+    color: rgba(223,199,155,.12);
+}
+
+.editor-portrait-label {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.editor-copy h2 {
+    margin: 18px 0 12px;
+}
+
+.editor-copy h3 {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.editor-copy p {
+    color: #6e6b64;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.editor-signature {
+    margin-top: 30px;
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-style: italic;
+    color: var(--gold);
+}
+
+/* =====================================================
+   OUR CONTRIBUTORS
+===================================================== */
+
+.team-section {
+    padding: 90px 0;
+    background: var(--dark);
+    color: white;
+    text-align: center;
+}
+
+.team-section h2 {
+    color: white;
+    margin: 20px 0;
+}
+
+.team-section p {
+    max-width: 750px;
+    margin: auto;
+    color: #c1bdb4;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.team-number {
+    display: block;
+    margin-top: 35px;
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+}
+
+/* =====================================================
+   PARTNERSHIPS
+===================================================== */
+
+.partnership-section {
+    padding: 110px 0;
+}
+
+.partnership-box {
+    background: white;
+    padding: 65px;
+    border: 1px solid #e9e4d8;
+    display: grid;
+    grid-template-columns: 1fr .8fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.partnership-box h2 {
+    margin: 18px 0;
+}
+
+.partnership-box p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 16px;
+}
+
+.partnership-note {
+    padding: 30px;
+    background: var(--dark);
+    color: white;
+}
+
+.partnership-note h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 23px;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.partnership-note p {
+    color: #d0ccc2;
+    font-size: 13px;
+}
+
+/* =====================================================
+   CONTACT CTA
+===================================================== */
+
+.contact-section {
+    padding: 100px 20px;
+    background:
+        linear-gradient(rgba(20,20,18,.88), rgba(20,20,18,.88)),
+        url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1800&q=85')
+        center/cover no-repeat;
+    text-align: center;
+    color: white;
+}
+
+.contact-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 400;
+    margin: 20px 0;
+}
+
+.contact-section p {
+    max-width: 620px;
+    margin: auto;
+    color: #dedbd3;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.contact-button {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 16px 30px;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: .3s ease;
+}
+
+.contact-button:hover {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.yum-footer {
+    padding: 65px 0 25px;
+    background: #11110f;
+    color: white;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 50px;
+}
+
+.footer-brand h2 {
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: 2px;
+}
+
+.footer-brand p {
+    max-width: 360px;
+    margin-top: 20px;
+    color: #aaa69d;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.footer-column h3 {
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.footer-column a {
+    display: block;
+    color: #aaa69d;
+    font-size: 12px;
+    margin-bottom: 14px;
+    transition: color .3s ease;
+}
+
+.footer-column a:hover {
+    color: var(--gold-light);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: #89867e;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* =====================================================
+   SCROLL ANIMATION
+===================================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =====================================================
+   RESPONSIVE TABLET
+===================================================== */
+
+@media(max-width: 1000px) {
+
+    .yum-nav-links {
+        gap: 13px;
+    }
+
+    .yum-nav-links a {
+        font-size: 9px;
+    }
+
+    .intro-grid,
+    .standards-grid,
+    .editor-grid {
+        gap: 45px;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .partnership-box {
+        padding: 40px;
+    }
+
+}
+
+/* =====================================================
+   RESPONSIVE MOBILE
+===================================================== */
+
+@media(max-width: 760px) {
+
+    .yum-navigation {
+        min-height: 75px;
+    }
+
+    .yum-nav-links,
+    .yum-nav-contact {
+        display: none;
+    }
+
+    .about-hero {
+        min-height: 570px;
+        background-position: 58% center;
+    }
+
+    .hero-content {
+        padding: 80px 0;
+    }
+
+    .about-intro,
+    .philosophy-section,
+    .what-we-do,
+    .standards-section,
+    .editor-section,
+    .partnership-section {
+        padding: 75px 0;
+    }
+
+    .intro-grid,
+    .standards-grid,
+    .editor-grid,
+    .partnership-box {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .heritage-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .heritage-item {
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,.13);
+        padding-bottom: 25px;
+    }
+
+    .heritage-item:last-child {
+        border-bottom: none;
+    }
+
+    .philosophy-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card,
+    .service-card img {
+        min-height: 340px;
+    }
+
+    .editor-portrait {
+        min-height: 390px;
+    }
+
+    .partnership-box {
+        padding: 28px;
+    }
+
+    .editorial-image {
+        height: 350px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media(prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="yum-header">
+    <nav class="yum-navigation">
+
+        <a href="index.html" class="yum-brand">
+            <strong>THE YUM LIST®</strong>
+            <span>GOURMET TRAVEL • WORLDWIDE</span>
+        </a>
+
+        <div class="yum-nav-links">
+            <a href="index.html">HOME</a>
+            <a href="about.html" class="active">ABOUT</a>
+            <a href="restaurants.html">EAT & DRINK</a>
+            <a href="hotels.html">STAY</a>
+            <a href="travel.html">TRAVEL</a>
+            <a href="wellness.html">WELLNESS</a>
+        </div>
+
+        <a href="contact.html" class="yum-nav-contact">
+            GET IN TOUCH
+        </a>
+
+    </nav>
+</header>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="about-hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            OUR STORY • ESTABLISHED 2010
+        </div>
+
+        <h1>
+            A world of flavour.<br>
+            A passion for <em>discovery.</em>
+        </h1>
+
+        <div class="hero-line"></div>
+
+        <p>
+            An independent international gourmet travel publication
+            documenting exceptional restaurants, distinctive
+            destinations, luxury hospitality and meaningful
+            experiences around the world.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     INTRODUCTION
+===================================================== -->
+
+<section class="about-intro">
+
+    <div class="container intro-grid">
+
+        <div class="intro-heading reveal">
+
+            <div class="eyebrow">ABOUT THE PUBLICATION</div>
+
+            <h2 class="section-title">
+                More than a review.
+                A record of experiences worth remembering.
+            </h2>
+
+            <div class="intro-note">
+                "We believe the best experiences are discovered
+                through curiosity, care and first-hand exploration."
+            </div>
+
+        </div>
+
+        <div class="intro-copy reveal">
+
+            <p>
+                <strong>The Yum List®</strong> is an independent
+                international gourmet travel community established
+                in 2010. With roots in Kuala Lumpur's vibrant dining
+                scene and a network of international contributors,
+                we have spent more than 16 years documenting
+                noteworthy restaurants, dining experiences,
+                luxury hotels, travel destinations and wellness retreats.
+            </p>
+
+            <p>
+                Our publication is built around first-hand
+                experiences and independent editorial judgement.
+                We believe readers deserve thoughtful reporting,
+                useful recommendations and honest perspectives
+                grounded in personal visits.
+            </p>
+
+            <p>
+                Through professional photography, detailed
+                storytelling and on-the-ground research, we aim
+                to capture not simply where to go, but what makes
+                a place distinctive and worth discovering.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     HERITAGE
+===================================================== -->
+
+<section class="heritage-strip">
+
+    <div class="container heritage-grid">
+
+        <div class="heritage-item reveal">
+            <strong>2010</strong>
+            <span>Year Established</span>
+        </div>
+
+        <div class="heritage-item reveal">
+            <strong>16+</strong>
+            <span>Years of Independent Publishing</span>
+        </div>
+
+        <div class="heritage-item reveal">
+            <strong>100+</strong>
+            <span>International Contributors Since 2010</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     OUR PHILOSOPHY
+===================================================== -->
+
+<section class="philosophy-section">
+
+    <div class="container">
+
+        <div class="philosophy-heading reveal">
+
+            <div class="eyebrow">WHAT GUIDES US</div>
+
+            <h2 class="section-title">
+                Our Philosophy
+            </h2>
+
+            <p class="section-description">
+                We believe in encouraging quality by paying
+                attention to it. The places that resonate with
+                us demonstrate care for their craft, their
+                communities and the environments in which they operate.
+            </p>
+
+        </div>
+
+        <div class="philosophy-grid">
+
+            <article class="philosophy-card reveal">
+
+                <div class="card-number">01</div>
+
+                <h3>Craft & Integrity</h3>
+
+                <p>
+                    We appreciate chefs, hoteliers and wellness
+                    professionals who prioritise flavour,
+                    skill, substance and genuine hospitality
+                    over passing trends.
+                </p>
+
+            </article>
+
+            <article class="philosophy-card reveal">
+
+                <div class="card-number">02</div>
+
+                <h3>Conscious Choices</h3>
+
+                <p>
+                    We value thoughtful sourcing, reduced waste,
+                    plant-forward cooking, responsible practices
+                    and meaningful relationships with local
+                    producers and communities.
+                </p>
+
+            </article>
+
+            <article class="philosophy-card reveal">
+
+                <div class="card-number">03</div>
+
+                <h3>Transparency & Results</h3>
+
+                <p>
+                    Whether evaluating a signature dish or
+                    a specialised wellness protocol, we look
+                    beyond appearances and prioritise substance,
+                    transparency and genuine value.
+                </p>
+
+            </article>
+
+        </div>
+
+        <p class="section-description reveal"
+           style="margin-top:35px;max-width:850px;">
+            Establishments associated with endangered species
+            are excluded entirely from our coverage.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     EDITORIAL IMAGE
+===================================================== -->
+
+<section class="editorial-image">
+
+    <div class="editorial-image-caption">
+
+        <span>DISCOVER • EXPERIENCE • DOCUMENT</span>
+
+        <h2>
+            Stories shaped by experience.
+        </h2>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     WHAT WE DO
+===================================================== -->
+
+<section class="what-we-do">
+
+    <div class="container">
+
+        <div class="what-heading reveal">
+
+            <div class="eyebrow">OUR COVERAGE</div>
+
+            <h2 class="section-title">
+                What We Do
+            </h2>
+
+            <p class="section-description">
+                From intimate dining discoveries to remarkable
+                destinations, our editorial work explores the
+                many dimensions of hospitality and lifestyle.
+            </p>
+
+        </div>
+
+        <div class="services-grid">
+
+            <article class="service-card reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=85"
+                    alt="Restaurant dining interior"
+                    loading="lazy"
+                >
+
+                <div class="service-overlay">
+
+                    <span>01 / EDITORIAL</span>
+
+                    <h3>Editorial Reports</h3>
+
+                    <p>
+                        First-hand evaluations of restaurants,
+                        bars, hotels, beauty and wellness experiences.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <article class="service-card reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=800&q=85"
+                    alt="Luxury travel architecture"
+                    loading="lazy"
+                >
+
+                <div class="service-overlay">
+
+                    <span>02 / EXPLORATION</span>
+
+                    <h3>Travel Features</h3>
+
+                    <p>
+                        Destination stories, thoughtful guides
+                        and itineraries for discerning travellers.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <article class="service-card reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=800&q=85"
+                    alt="Food photography"
+                    loading="lazy"
+                >
+
+                <div class="service-overlay">
+
+                    <span>03 / STORYTELLING</span>
+
+                    <h3>Visual Stories</h3>
+
+                    <p>
+                        Original photography documenting food,
+                        destinations and the international
+                        hospitality scene.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <article class="service-card reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=85"
+                    alt="Seasonal culinary experience"
+                    loading="lazy"
+                >
+
+                <div class="service-overlay">
+
+                    <span>04 / SEASONAL</span>
+
+                    <h3>Festive Guides</h3>
+
+                    <p>
+                        Curated seasonal collections and
+                        industry happenings, including Christmas
+                        and Chinese New Year guides.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     EDITORIAL STANDARDS
+===================================================== -->
+
+<section class="standards-section">
+
+    <div class="container standards-grid">
+
+        <div class="standards-heading reveal">
+
+            <div class="eyebrow">OUR PROMISE TO READERS</div>
+
+            <h2 class="section-title">
+                Editorial Standards
+                & Integrity
+            </h2>
+
+            <p>
+                Trust is the foundation of meaningful
+                editorial work. Our reporting is rooted
+                in personal experience, independent
+                judgement and a commitment to transparency.
+            </p>
+
+            <p>
+                We take research seriously. Our contributors
+                visit places personally and document their
+                experiences to provide readers with
+                first-hand perspectives.
+            </p>
+
+        </div>
+
+        <div class="standards-list reveal">
+
+            <div class="standard-item">
+
+                <h3>Independent, Self-Funded Editorial</h3>
+
+                <p>
+                    Our editorial content is built on independent
+                    judgement, first-hand experience and personal
+                    investment. Our writers generally pay for
+                    their own meals, stays, travel and experiences.
+                </p>
+
+            </div>
+
+            <div class="standard-item">
+
+                <h3>Professional Access, Not Guaranteed Coverage</h3>
+
+                <p>
+                    We may speak with chefs, winemakers,
+                    hoteliers and other professionals to
+                    research stories. Access is an opportunity
+                    to gather information, not an expectation
+                    of complimentary experiences or publication.
+                </p>
+
+            </div>
+
+            <div class="standard-item">
+
+                <h3>No Payment for Editorial Coverage</h3>
+
+                <p>
+                    We do not accept payment or benefits in
+                    exchange for editorial coverage, favourable
+                    reviews or recommendations. Editorial
+                    decisions are based on relevance, quality
+                    and value to our readers.
+                </p>
+
+            </div>
+
+            <div class="standard-item">
+
+                <h3>Editorial Control</h3>
+
+                <p>
+                    We retain full and final control over
+                    our editorial content. Commercial
+                    relationships do not determine our
+                    opinions or recommendations.
+                </p>
+
+            </div>
+
+            <div class="standard-item">
+
+                <h3>Original Content Ownership</h3>
+
+                <p>
+                    Text and imagery created for The Yum List®
+                    are original intellectual property of
+                    the publication, subject to applicable
+                    contributor agreements and rights.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     EDITOR-IN-CHIEF
+===================================================== -->
+
+<section class="editor-section">
+
+    <div class="container editor-grid">
+
+        <div class="editor-portrait reveal">
+
+            <!-- Replace this panel with Monica's approved portrait
+                 when you have the original photograph. -->
+
+            <div class="editor-portrait-label">
+                EDITORIAL LEADERSHIP
+            </div>
+
+        </div>
+
+        <div class="editor-copy reveal">
+
+            <div class="eyebrow">THE PERSON BEHIND THE STORIES</div>
+
+            <h2 class="section-title">
+                Monica Tindall
+            </h2>
+
+            <h3>Editor-in-Chief</h3>
+
+            <p>
+                Monica Tindall has overseen the editorial
+                direction of The Yum List® for more than
+                16 years. Her professional background
+                combines formal hospitality training,
+                resort operations experience and
+                certifications in Wine, Bartending
+                and Human Resource Management.
+            </p>
+
+            <p>
+                An educator by training, with undergraduate
+                and postgraduate qualifications, Monica
+                also has academic training in Permaculture
+                and an Australian Advanced Fitness Leader
+                qualification.
+            </p>
+
+            <p>
+                This multidisciplinary background,
+                spanning hospitality operations, wellness
+                and soil-to-table food production,
+                informs her perspective on the international
+                hospitality landscape.
+            </p>
+
+            <p>
+                With nearly three decades of international
+                residency and thousands of published articles,
+                Monica views The Yum List® as a professional
+                archive documenting noteworthy experiences
+                and standards across the industry.
+            </p>
+
+            <div class="editor-signature">
+                Monica Tindall
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTRIBUTORS
+===================================================== -->
+
+<section class="team-section">
+
+    <div class="container reveal">
+
+        <div class="eyebrow">A WORLDWIDE PERSPECTIVE</div>
+
+        <h2 class="section-title">
+            Independent Voices.
+            Shared Curiosity.
+        </h2>
+
+        <p>
+            The Yum List® is supported by an evolving
+            international community of volunteer contributors,
+            including hospitality professionals, journalists
+            and educators. Their diverse perspectives help
+            make our editorial assessments informed,
+            balanced and internationally relevant.
+        </p>
+
+        <span class="team-number">100+ Contributors</span>
+
+        <p style="margin-top:10px;font-size:11px;">
+            Contributing to the publication since 2010.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FUTURE PARTNERSHIPS
+===================================================== -->
+
+<section class="partnership-section">
+
+    <div class="container">
+
+        <div class="partnership-box reveal">
+
+            <div>
+
+                <div class="eyebrow">LOOKING AHEAD</div>
+
+                <h2 class="section-title">
+                    Our Future & Commercial Partnerships
+                </h2>
+
+                <p>
+                    The Yum List® is exploring carefully
+                    selected advertising and sponsorship
+                    partnerships to support the continued
+                    development and maintenance of the publication.
+                </p>
+
+                <p>
+                    We welcome enquiries from brands and
+                    businesses whose values, products and
+                    services align with our editorial focus
+                    and international audience.
+                </p>
+
+                <p>
+                    Any future commercial arrangements
+                    will be transparently disclosed and
+                    remain separate from editorial decisions.
+                    Advertising or sponsorship will never
+                    guarantee coverage, favourable reviews
+                    or influence our independent recommendations.
+                </p>
+
+            </div>
+
+            <div class="partnership-note">
+
+                <h3>Our independence remains essential.</h3>
+
+                <p>
+                    Commercial support may help sustain
+                    the publication, but our editorial
+                    judgement remains our own. We believe
+                    readers should always understand
+                    the distinction between advertising
+                    and independent editorial content.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section class="contact-section">
+
+    <div class="eyebrow">LET'S CONNECT</div>
+
+    <h2>
+        Good stories begin<br>
+        with meaningful connections.
+    </h2>
+
+    <p>
+        Whether you are a reader, hospitality professional,
+        destination representative or potential commercial
+        partner, we welcome thoughtful conversations.
+    </p>
+
+    <a href="contact.html" class="contact-button">
+        CONTACT THE YUM LIST
+    </a>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="yum-footer">
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+
+                <h2>THE YUM LIST®</h2>
+
+                <p>
+                    Gourmet travel media, worldwide.
+                    Independent editorial perspectives
+                    and first-hand experiences since 2010.
+                </p>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>EXPLORE</h3>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="restaurants.html">Restaurants</a>
+                <a href="hotels.html">Hotels</a>
+                <a href="travel.html">Travel</a>
+                <a href="wellness.html">Wellness</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>FOLLOW THE JOURNEY</h3>
+
+                <a href="https://www.facebook.com/TheYumList"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Facebook
+                </a>
+
+                <a href="https://www.instagram.com/theyumlist/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Instagram
+                </a>
+
+                <a href="https://www.youtube.com/@TheYumList"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    YouTube
+                </a>
+
+                <a href="contact.html">Contact Us</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <span>
+                © <span id="yumYear">2026</span>
+                The Yum List®. All rights reserved.
+            </span>
+
+            <span>
+                Independent. First-hand. Worldwide.
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+// UPDATE COPYRIGHT YEAR
+document.getElementById("yumYear").textContent =
+    new Date().getFullYear();
+
+
+// SCROLL REVEAL ANIMATIONS
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+    const revealObserver = new IntersectionObserver(
+        function(entries, observer) {
+
+            entries.forEach(function(entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12
+        }
+    );
+
+    revealElements.forEach(function(element) {
+        revealObserver.observe(element);
+    });
+
+} else {
+
+    revealElements.forEach(function(element) {
+        element.classList.add("visible");
+    });
+
+}
+
+</script>
+
+</body>
+</html>

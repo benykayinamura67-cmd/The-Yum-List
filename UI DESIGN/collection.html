@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D0F12">
+  <meta name="description" content="Explore an exclusive culinary gallery featuring haute cuisine, master plating, artisanal patisserie, and luxury dining spaces.">
+  <title>MONUMENT | MANIA — Culinary Excellence & Gastronomy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../CSS/collection.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="mm-topbar">
+  <div class="mm-topbar-inner">
+    <div class="mm-topbar-left">
+      <span><i class="fa-solid fa-utensils"></i> Global Executive Chef Studio</span>
+      <span class="mm-topbar-divider">|</span>
+      <span class="mm-locations"><i class="fa-solid fa-star"></i> Haute Cuisine • Fine Dining • Gastronomy</span>
+    </div>
+    <div class="mm-topbar-right">
+      <a href="#collection"><i class="fa-solid fa-layer-group"></i> Culinary Portfolio</a>
+      <span class="mm-topbar-divider">|</span>
+      <a href="#contact"><i class="fa-regular fa-envelope"></i> Private Bookings</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER / NAVIGATION -->
+<header class="mm-header" id="mainNavbar">
+  <div class="mm-header-inner">
+    <a href="../FRONT-END/index.html" class="mm-brand" aria-label="Monument Mania Chef Homepage">
+      <span class="mm-brand-mark">C</span>
+      <span class="mm-brand-copy">
+        <span class="mm-brand-name">CHEF MONUMENT</span>
+        <span class="mm-brand-tagline">GLOBAL CULINARY ARTISTRY</span>
+      </span>
+    </a>
+
+    <nav class="mm-nav-links" id="navLinks">
+      <a href="#story">Our Philosophy</a>
+      <a href="#collection">Gallery</a>
+      <a href="#contact">Private Dining</a>
+    </nav>
+
+    <div class="mm-header-actions">
+      <a href="#contact" class="mm-contact-btn">
+        <span>Reserve Experience</span>
+        <i class="fa-solid fa-arrow-right-long"></i>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- INTRO SECTION -->
+  <section class="intro container" id="story">
+    <span class="section-kicker">Mastery in Every Detail</span>
+    <h2>Where passion meets <em>culinary precision.</em></h2>
+    <p>Explore a collection of signature creations, modern plating art, aged steaks, ocean catches, and live kitchen moments crafted for the most discerning palates globally.</p>
+    <div class="stats">
+      <div class="stat"><strong>36</strong><span>Gallery Pieces</span></div>
+      <div class="stat"><strong>06</strong><span>Culinary Styles</span></div>
+      <div class="stat"><strong>3★</strong><span>Michelin Standard</span></div>
+    </div>
+  </section>
+
+  <!-- GALLERY SECTION -->
+  <section class="gallery-section container" id="collection">
+    <div class="gallery-top">
+      <div class="section-heading">
+        <span class="section-kicker">Curated Showcase</span>
+        <h2>The Executive Collection</h2>
+        <p>Filter by course or dining environment below.</p>
+      </div>
+      <span class="gallery-count" id="galleryCount">36 COLLECTION PIECES</span>
+    </div>
+
+    <!-- FILTER BUTTONS -->
+    <div class="filters" id="filters" aria-label="Filter collection">
+      <button class="filter-btn active" data-filter="all">All Creations</button>
+      <button class="filter-btn" data-filter="signature">Signature</button>
+      <button class="filter-btn" data-filter="seafood">Seafood</button>
+      <button class="filter-btn" data-filter="meat">Meat & Poultry</button>
+      <button class="filter-btn" data-filter="pastry">Patisserie</button>
+      <button class="filter-btn" data-filter="plating">Plating Art</button>
+      <button class="filter-btn" data-filter="kitchen">Kitchen Live</button>
+    </div>
+
+    <!-- DYNAMIC TILE GRID CONTAINER -->
+    <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
+  </section>
+</main>
+
+<!-- LIGHTBOX PREVIEW -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightboxClose">×</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev">‹</button>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext">›</button>
+    <div class="lightbox-image"><img id="lightboxImg" src="" alt=""></div>
+    <div class="lightbox-details">
+      <span class="section-kicker" id="lightboxCategory"></span>
+      <h2 id="lightboxTitle"></h2>
+      <p id="lightboxDesc"></p>
+    </div>
+  </div>
+</div>
+
+<script src="../JS/collection.js"></script>
+</body>
+</html>
